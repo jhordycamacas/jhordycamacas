@@ -4,7 +4,13 @@
 
 <div align="center">
 
-[![Typing SVG](https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=30&duration=3000&pause=800&color=000000&center=true&vCenter=true&width=750&height=90&lines=Hola%2C+soy+Jhordy+Camacas+%F0%9F%91%8B;Data+Scientist+%26+Developer;Apasionado+por+datos+%2B+ciberseguridad;Estudiante+%7C+Lider+%7C+Builder)](https://git.io/typing-svg)
+<a href="https://git.io/typing-svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=26&duration=3000&pause=800&color=FFFFFF&center=true&vCenter=true&width=600&height=70&lines=Hola%2C+soy+Jhordy+Camacas+%F0%9F%91%8B;Data+Scientist+%26+Developer;Apasionado+por+datos+%2B+ciberseguridad;Estudiante+%7C+Lider+%7C+Builder">
+  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=26&duration=3000&pause=800&color=000000&center=true&vCenter=true&width=600&height=70&lines=Hola%2C+soy+Jhordy+Camacas+%F0%9F%91%8B;Data+Scientist+%26+Developer;Apasionado+por+datos+%2B+ciberseguridad;Estudiante+%7C+Lider+%7C+Builder">
+  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=26&duration=3000&pause=800&color=000000&center=true&vCenter=true&width=600&height=70&lines=Hola%2C+soy+Jhordy+Camacas+%F0%9F%91%8B;Data+Scientist+%26+Developer;Apasionado+por+datos+%2B+ciberseguridad;Estudiante+%7C+Lider+%7C+Builder" alt="Typing SVG">
+</picture>
+</a>
 
 <br/>
 
@@ -143,11 +149,31 @@ Ya tengo experiencia real: he trabajado en **procesos ETL para mi universidad** 
 ## 📈 GitHub Stats
 
 <div align="center">
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=jhordycamacas&theme=github_dark" alt="Actividad de jhordycamacas en GitHub" width="100%"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=jhordycamacas&theme=github_dark" alt="Repos por lenguaje" height="180"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=jhordycamacas&theme=github_dark" alt="Lenguajes por commits" height="180"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=jhordycamacas&theme=github_dark" alt="Stats generales" height="180"/>
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=jhordycamacas&theme=github_dark&utcOffset=-5" alt="Horas productivas" height="180"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=jhordycamacas&theme=github_dark">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=jhordycamacas&theme=github">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=jhordycamacas&theme=github" alt="Actividad de jhordycamacas en GitHub" width="100%">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=jhordycamacas&theme=github_dark">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=jhordycamacas&theme=github">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=jhordycamacas&theme=github" alt="Repos por lenguaje">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=jhordycamacas&theme=github_dark">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=jhordycamacas&theme=github">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=jhordycamacas&theme=github" alt="Lenguajes por commits">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=jhordycamacas&theme=github_dark">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=jhordycamacas&theme=github">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=jhordycamacas&theme=github" alt="Stats generales">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=jhordycamacas&theme=github_dark&utcOffset=-5">
+  <source media="(prefers-color-scheme: light)" srcset="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=jhordycamacas&theme=github&utcOffset=-5">
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=jhordycamacas&theme=github&utcOffset=-5" alt="Horas productivas">
+</picture>
 </div>
 
 ## 📬 Contacto
