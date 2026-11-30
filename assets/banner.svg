@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Jhordy Camacas - AI Engineer, Software Developer and Data Analyst">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Jhordy Camacas - Software Developer, AI Engineer and Data Engineer">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b18"/><stop offset="1" stop-color="#14244a"/></linearGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient>
@@ -35,9 +35,9 @@
   <!-- title -->
   <g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="70" y="180" font-size="74" font-weight="800" fill="#ffffff" textLength="560" lengthAdjust="spacingAndGlyphs">Jhordy Camacas</text>
-    <text x="70" y="244" font-size="44" font-weight="700" fill="url(#accent)" style="fill:#58a6ff">AI Engineer</text>
-    <rect x="70" y="264" width="240" height="5" rx="2.5" fill="url(#accent)"/>
-    <text x="70" y="318" font-size="32" font-weight="600" fill="#c9d1d9">Software Developer  •  Data Analyst</text>
+    <text x="70" y="244" font-size="44" font-weight="700" fill="url(#accent)" style="fill:#58a6ff">Software Developer</text>
+    <rect x="70" y="264" width="400" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="70" y="318" font-size="32" font-weight="600" fill="#c9d1d9">AI Engineer  •  Data Engineer</text>
   </g>
 
   <!-- 3D laptop -->

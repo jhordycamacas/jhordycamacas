@@ -4,7 +4,7 @@
 
 <div align="center">
 
-<img src="assets/banner.svg" alt="Jhordy Camacas - AI Engineer, Software Developer and Data Analyst" width="100%">
+<img src="assets/banner.svg" alt="Jhordy Camacas - Software Developer, AI Engineer and Data Engineer" width="100%">
 
 <br/>
 
