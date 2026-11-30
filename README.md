@@ -4,13 +4,7 @@
 
 <div align="center">
 
-<a href="https://git.io/typing-svg">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=26&duration=3000&pause=800&color=FFFFFF&center=true&vCenter=true&width=600&height=70&lines=Hola%2C+soy+Jhordy+Camacas+%F0%9F%91%8B;Data+Scientist+%26+Developer;Apasionado+por+datos+%2B+ciberseguridad;Estudiante+%7C+Lider+%7C+Builder">
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=26&duration=3000&pause=800&color=000000&center=true&vCenter=true&width=600&height=70&lines=Hola%2C+soy+Jhordy+Camacas+%F0%9F%91%8B;Data+Scientist+%26+Developer;Apasionado+por+datos+%2B+ciberseguridad;Estudiante+%7C+Lider+%7C+Builder">
-  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=26&duration=3000&pause=800&color=000000&center=true&vCenter=true&width=600&height=70&lines=Hola%2C+soy+Jhordy+Camacas+%F0%9F%91%8B;Data+Scientist+%26+Developer;Apasionado+por+datos+%2B+ciberseguridad;Estudiante+%7C+Lider+%7C+Builder" alt="Typing SVG">
-</picture>
-</a>
+<img src="assets/banner.svg" alt="Jhordy Camacas - AI Engineer, Software Developer and Data Analyst" width="100%">
 
 <br/>
 

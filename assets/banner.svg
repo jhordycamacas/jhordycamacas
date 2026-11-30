@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Jhordy Camacas - AI Engineer, Software Developer and Data Analyst">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070b18"/><stop offset="1" stop-color="#14244a"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#58a6ff"/><stop offset="1" stop-color="#a371f7"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0d7de"/><stop offset="1" stop-color="#6e7781"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#1b2b4d"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.55"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+    <clipPath id="card"><rect width="1200" height="400" rx="20"/></clipPath>
+  </defs>
+  <style>
+    .float { animation: float 6s ease-in-out infinite; }
+    .late { animation-delay: -3s; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+  </style>
+
+  <g clip-path="url(#card)">
+    <rect width="1200" height="400" fill="url(#bg)"/>
+    <!-- perspective floor -->
+    <g stroke="#58a6ff" stroke-opacity="0.14" fill="none">
+      <path d="M0 300H1200M0 322H1200M0 350H1200M0 386H1200"/>
+      <path d="M600 270L-300 400M600 270L-80 400M600 270L140 400M600 270L360 400M600 270L580 400M600 270L800 400M600 270L1020 400M600 270L1240 400M600 270L1480 400"/>
+    </g>
+    <ellipse cx="900" cy="210" rx="330" ry="230" fill="url(#glow)"/>
+    <!-- neural network -->
+    <g stroke="#a371f7" stroke-opacity="0.35" fill="none">
+      <path d="M40 40L130 25L200 62L290 30L385 55M130 25L110 85L200 62L290 95L385 55M40 40L110 85M290 30L290 95"/>
+    </g>
+    <g fill="#a371f7" fill-opacity="0.8">
+      <circle cx="40" cy="40" r="4"/><circle cx="130" cy="25" r="5"/><circle cx="110" cy="85" r="3"/><circle cx="200" cy="62" r="6"/>
+      <circle cx="290" cy="30" r="4"/><circle cx="290" cy="95" r="3"/><circle cx="385" cy="55" r="5"/>
+    </g>
+  </g>
+
+  <!-- title -->
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="70" y="180" font-size="74" font-weight="800" fill="#ffffff" textLength="560" lengthAdjust="spacingAndGlyphs">Jhordy Camacas</text>
+    <text x="70" y="244" font-size="44" font-weight="700" fill="url(#accent)" style="fill:#58a6ff">AI Engineer</text>
+    <rect x="70" y="264" width="240" height="5" rx="2.5" fill="url(#accent)"/>
+    <text x="70" y="318" font-size="32" font-weight="600" fill="#c9d1d9">Software Developer  •  Data Analyst</text>
+  </g>
+
+  <!-- 3D laptop -->
+  <ellipse cx="900" cy="355" rx="240" ry="20" fill="#000000" fill-opacity="0.45"/>
+  <polygon points="768,70 1055,52 1068,66 1068,254 1055,262" fill="#30363d"/>
+  <polygon points="755,82 1055,64 1055,262 755,274" fill="url(#metal)"/>
+  <polygon points="765,92 1045,75 1045,252 765,263" fill="url(#screen)"/>
+  <g transform="translate(765 92) skewY(-3.4)">
+    <circle cx="16" cy="15" r="5" fill="#ff5f56"/><circle cx="33" cy="15" r="5" fill="#ffbd2e"/><circle cx="50" cy="15" r="5" fill="#27c93f"/>
+    <g stroke-width="7" stroke-linecap="round">
+      <path d="M20 45H75" stroke="#ff7b72"/><path d="M87 45H150" stroke="#c9d1d9"/>
+      <path d="M36 66H110" stroke="#79c0ff"/><path d="M122 66H160" stroke="#a5d6ff"/>
+      <path d="M36 87H88" stroke="#d2a8ff"/><path d="M100 87H140" stroke="#7ee787"/>
+      <path d="M20 108H60" stroke="#c9d1d9"/>
+    </g>
+    <g fill="#58a6ff">
+      <rect x="185" y="115" width="14" height="35"/><rect x="206" y="92" width="14" height="58"/><rect x="227" y="104" width="14" height="46"/><rect x="248" y="68" width="14" height="82"/>
+    </g>
+    <polyline points="22,150 52,133 80,141 112,119 150,128" fill="none" stroke="#7ee787" stroke-width="4"/>
+  </g>
+  <polygon points="755,274 1055,262 1140,318 715,338" fill="url(#metal)"/>
+  <polygon points="715,338 1140,318 1140,330 715,352" fill="#484f58"/>
+  <polygon points="778,281 1040,271 1087,303 756,317" fill="#21262d"/>
+  <g stroke="#8b949e" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="13 5" fill="none">
+    <path d="M778 287L1046 277M773 295L1058 284M768 303L1069 291M763 311L1079 299"/>
+  </g>
+  <polygon points="868,320 960,316 975,328 862,333" fill="#8b949e" fill-opacity="0.7"/>
+
+  <!-- database cube -->
+  <g class="float">
+    <path d="M660 96v52c0 9 18 16 40 16s40-7 40-16V96" fill="#1f6feb"/>
+    <ellipse cx="700" cy="96" rx="40" ry="16" fill="#79c0ff"/>
+    <path d="M660 114c0 9 18 16 40 16s40-7 40-16M660 131c0 9 18 16 40 16s40-7 40-16" fill="none" stroke="#0d1117" stroke-opacity="0.45" stroke-width="3"/>
+  </g>
+  <!-- AI chip -->
+  <g class="float late">
+    <polygon points="1100,80 1140,60 1180,80 1140,100" fill="#d2a8ff"/>
+    <polygon points="1100,80 1140,100 1140,146 1100,126" fill="#8957e5"/>
+    <polygon points="1180,80 1140,100 1140,146 1180,126" fill="#6e40c9"/>
+    <text x="1140" y="86" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="800" fill="#1b0f33">AI</text>
+  </g>
+  <!-- chart card -->
+  <g class="float late">
+    <rect x="1095" y="190" width="80" height="64" rx="10" fill="#161b22" stroke="#58a6ff" stroke-opacity="0.6"/>
+    <circle cx="1135" cy="222" r="19" fill="none" stroke="#30363d" stroke-width="9"/>
+    <path d="M1135 203a19 19 0 1 1-18 25" fill="none" stroke="#7ee787" stroke-width="9"/>
+  </g>
+  <!-- code chip -->
+  <g class="float">
+    <rect x="650" y="215" width="74" height="48" rx="10" fill="#161b22" stroke="#a371f7" stroke-opacity="0.7"/>
+    <text x="687" y="248" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="#d2a8ff">&lt;/&gt;</text>
+  </g>
+</svg>
