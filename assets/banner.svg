@@ -11,7 +11,21 @@
     .float { animation: float 6s ease-in-out infinite; }
     .late { animation-delay: -3s; }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-    @media (prefers-reduced-motion: reduce) { .float { animation: none; } }
+    .flow { stroke-dasharray: 6 10; animation: flow 2.5s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -32; } }
+    .pulse circle { animation: pulse 2.4s ease-in-out infinite; }
+    .pulse circle:nth-child(2n) { animation-delay: -0.8s; }
+    .pulse circle:nth-child(3n) { animation-delay: -1.6s; }
+    @keyframes pulse { 0%, 100% { fill-opacity: 0.35; } 50% { fill-opacity: 1; } }
+    .bar { transform-box: fill-box; transform-origin: left; animation: bar 1.4s ease-out both; }
+    @keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .fadein { animation: fadein 1.2s ease-out both; }
+    .d1 { animation-delay: 0.3s; }
+    .d2 { animation-delay: 0.9s; }
+    @keyframes fadein { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+    .cursor { animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .float, .flow, .pulse circle, .bar, .fadein, .cursor { animation: none; } }
   </style>
 
   <g clip-path="url(#card)">
@@ -26,7 +40,10 @@
     <g stroke="#a371f7" stroke-opacity="0.35" fill="none">
       <path d="M40 40L130 25L200 62L290 30L385 55M130 25L110 85L200 62L290 95L385 55M40 40L110 85M290 30L290 95"/>
     </g>
-    <g fill="#a371f7" fill-opacity="0.8">
+    <g stroke="#58a6ff" stroke-opacity="0.9" stroke-width="2" fill="none" class="flow">
+      <path d="M40 40L130 25L200 62L290 30L385 55M130 25L110 85L200 62L290 95L385 55M40 40L110 85M290 30L290 95"/>
+    </g>
+    <g fill="#a371f7" fill-opacity="0.8" class="pulse">
       <circle cx="40" cy="40" r="4"/><circle cx="130" cy="25" r="5"/><circle cx="110" cy="85" r="3"/><circle cx="200" cy="62" r="6"/>
       <circle cx="290" cy="30" r="4"/><circle cx="290" cy="95" r="3"/><circle cx="385" cy="55" r="5"/>
     </g>
@@ -34,10 +51,10 @@
 
   <!-- title -->
   <g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
-    <text x="70" y="180" font-size="74" font-weight="800" fill="#ffffff" textLength="560" lengthAdjust="spacingAndGlyphs">Jhordy Camacas</text>
-    <text x="70" y="244" font-size="44" font-weight="700" fill="url(#accent)" style="fill:#58a6ff">Software Developer</text>
-    <rect x="70" y="264" width="400" height="5" rx="2.5" fill="url(#accent)"/>
-    <text x="70" y="318" font-size="32" font-weight="600" fill="#c9d1d9">AI Engineer  •  Data Engineer</text>
+    <text x="70" y="180" font-size="74" font-weight="800" fill="#ffffff" textLength="560" lengthAdjust="spacingAndGlyphs" class="fadein">Jhordy Camacas</text>
+    <text x="70" y="244" font-size="44" font-weight="700" fill="url(#accent)" style="fill:#58a6ff" class="fadein d1">Software Developer<tspan class="cursor" fill="#a371f7">_</tspan></text>
+    <rect x="70" y="264" width="400" height="5" rx="2.5" fill="url(#accent)" class="bar"/>
+    <text x="70" y="318" font-size="32" font-weight="600" fill="#c9d1d9" class="fadein d2">AI Engineer  •  Data Engineer</text>
   </g>
 
   <!-- 3D laptop -->
