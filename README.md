@@ -7,27 +7,30 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/jhordy-jos%C3%A9-camacas-duarte-aa7367321/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="mailto:jhordycamacas9@gmail.com"><img src="https://img.shields.io/badge/Correo-a371f7?style=for-the-badge&logo=gmail&logoColor=white" alt="Correo"></a>
-  <img src="https://img.shields.io/badge/Ingl%C3%A9s-B2-58a6ff?style=for-the-badge" alt="Inglés B2">
-  <img src="https://komarev.com/ghpvc/?username=jhordycamacas&style=for-the-badge&color=0d1117&label=Visitas" alt="Visitas al perfil">
+  <a href="https://www.linkedin.com/in/jhordy-jos%C3%A9-camacas-duarte-aa7367321/"><img src="assets/btn-linkedin.svg" alt="LinkedIn" height="40"></a>&nbsp;
+  <a href="mailto:jhordycamacas9@gmail.com"><img src="assets/btn-correo.svg" alt="Correo" height="40"></a>&nbsp;
+  <img src="assets/btn-ingles.svg" alt="Inglés B2" height="40">
 </p>
 
 Estudiante de 5to ciclo de Ingeniería en Ciencias de la Computación, en Ecuador. Construyo aplicaciones web y procesos de datos, y me interesan la inteligencia artificial y la ciberseguridad.
 
 ## <img src="assets/title-proyectos.svg" alt="Proyectos destacados">
 
-### [Exotic D. Aquarium](https://github.com/jhordycamacas/web-exoticDaquarium)
+### Exotic D. Aquarium
 
 Sitio web para un acuario de Loja: catálogo con buscador, fichas por producto y contacto por WhatsApp. Sigue el tema claro u oscuro del sistema y está en desarrollo.
 
 `JavaScript` `HTML` `CSS`
 
-### [Pipeline ETL de streaming](https://github.com/jhordycamacas/TallerS152B)
+<a href="https://github.com/jhordycamacas/web-exoticDaquarium"><img src="assets/btn-ver-proyecto.svg" alt="Ver proyecto Exotic D. Aquarium" height="40"></a>
+
+### Pipeline ETL de streaming
 
 Proceso de extracción, transformación y carga hacia una base de datos relacional, organizado por capas.
 
 `Scala 3` `JDBC` `MySQL`
+
+<a href="https://github.com/jhordycamacas/TallerS152B"><img src="assets/btn-ver-proyecto.svg" alt="Ver proyecto Pipeline ETL de streaming" height="40"></a>
 
 ## <img src="assets/title-experiencia.svg" alt="Experiencia">
 
