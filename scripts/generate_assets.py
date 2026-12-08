@@ -29,12 +29,13 @@ LANGS = ("es", "en")
 
 DARK = {
     "name": "dark",
-    "bg1": "#111b18", "bg2": "#16241f",
-    "accent": "#8cc7ae", "highlight": "#c4e3d5",
-    "text": "#eef4f1", "muted": "#a9bcb4", "border": "#2b3d36",
-    "surface1": "#131e1b", "surface2": "#18271f",
-    "chip_bg": "#1d2e28", "chip_text": "#c4e3d5",
-    "icon": "#8cc7ae", "tile": "#1a2a24", "frame": "#2b3d36",
+    # neutral graphite surfaces (GitHub dark family); jade only as accent
+    "bg1": "#0d1117", "bg2": "#161b22",
+    "accent": "#7cc4a4", "highlight": "#b5e0cc",
+    "text": "#e6edf3", "muted": "#9198a1", "border": "#2a3038",
+    "surface1": "#161b22", "surface2": "#12171e",
+    "chip_bg": "#1f252d", "chip_text": "#d1d9e0",
+    "icon": "#7cc4a4", "tile": "#1b2129", "frame": "#30363d",
 }
 
 LIGHT = {

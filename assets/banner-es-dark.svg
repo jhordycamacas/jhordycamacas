@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 440" width="1280" height="440" role="img" aria-label="Jhordy Camacas, desarrollador de software en Ecuador">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111b18"/><stop offset="1" stop-color="#16241f"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8cc7ae"/><stop offset="1" stop-color="#c4e3d5"/></linearGradient><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131e1b"/><stop offset="1" stop-color="#18271f"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc4a4"/><stop offset="1" stop-color="#b5e0cc"/></linearGradient><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b22"/><stop offset="1" stop-color="#12171e"/></linearGradient>
     <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#0c1512" stop-opacity="0.92"/>
       <stop offset="0.45" stop-color="#0c1512" stop-opacity="0.6"/>
@@ -65,5 +65,5 @@
     <rect x="0" y="436" width="1280" height="4" fill="#ffffff" fill-opacity="0.12"/>
     <rect class="prog" x="0" y="436" width="1280" height="4" fill="url(#accent)"/>
   </g>
-  <rect x="0.75" y="0.75" width="1278.5" height="438.5" rx="20" fill="none" stroke="#2b3d36" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="438.5" rx="20" fill="none" stroke="#30363d" stroke-width="1.5"/>
 </svg>
