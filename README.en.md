@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-en-light.svg"><img src="assets/banner-en-light.svg" alt="Jhordy Camacas, software developer in Ecuador, over photos of Chimborazo, Cotopaxi, Quito and Quilotoa" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-en-light.svg"><img src="assets/banner-en-light.svg" alt="Jhordy Camacas, Full Stack Developer in Ecuador, over photos of Chimborazo, Cotopaxi, Quito and Quilotoa" width="100%"></picture>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/jhordy-jos%C3%A9-camacas-duarte-aa7367321/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-en-light.svg"><img src="assets/btn-linkedin-en-light.svg" alt="LinkedIn" height="40"></picture></a>&nbsp;
@@ -11,7 +11,7 @@
 
 ## About me
 
-I'm a software developer at **Solnus S.A.** and a fifth-semester Computer Science Engineering student in Ecuador. I like building products people actually use: right now I work on digital payments and chatbots that real businesses rely on every day.
+I'm a **Full Stack Developer** at **Solnus S.A.** and a fifth-semester Computer Science Engineering student in Ecuador. I like building products people actually use: right now I work on digital payments and chatbots that real businesses rely on every day.
 
 Beyond code, I'm a people person. I communicate easily, I enjoy explaining technical ideas in simple terms, and I'm comfortable leading: organizing teams, coordinating and getting things done. That's why I'm an **AWS Student Builder** at UTPL, where I run logistics for the community, and I'm currently working toward my **AWS certifications**.
 
@@ -19,9 +19,9 @@ And I love to travel 🌄. The banner photos are places in my country that inspi
 
 ## Experience
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experiencia-solnus-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/experiencia-solnus-en-light.svg"><img src="assets/experiencia-solnus-en-light.svg" alt="Solnus S.A.: software developer, July 2026 to present. Working on PagoBox and WhatsApp chatbots" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experiencia-solnus-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/experiencia-solnus-en-light.svg"><img src="assets/experiencia-solnus-en-light.svg" alt="Solnus S.A.: Full Stack Developer, July 2026 to present. Working on PagoBox and WhatsApp chatbots" width="100%"></picture>
 
-At Solnus I spend most of my time on **PagoBox**, a digital payment platform for merchants. I work on both the desktop and the mobile apps: automatic amount reading, QR and payment-link checkout, real-time payment confirmation and getting the apps ready for production.
+At Solnus I worked on **PagoBox**, a digital payment platform for merchants, across both the desktop and the mobile apps: automatic amount reading, QR and payment-link checkout, and real-time payment confirmation. PagoBox is now in production, and I'm in charge of **maintaining it and keeping it up to date**.
 
 I also build the company's **WhatsApp chatbots**, which serve customers and book appointments automatically. I moved the chatbot into its own standalone service and connect it to the billing system when needed.
 
@@ -44,22 +44,13 @@ Alongside my job, I build **custom websites for local businesses**. One of them 
 ## Right now
 
 - ☁️ Working toward my AWS certifications
-- 💳 Building PagoBox at Solnus S.A.
+- 💳 Maintaining and updating PagoBox at Solnus S.A.
 - 🤝 Running logistics for AWS Student Builder at UTPL
 - 🧭 Planning my next trip
 
-## Tech stack
+## Stack and skills
 
-| Area | Tools |
-|---|---|
-| Languages | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python%2Cts%2Cjs%2Cjava%2Cscala&theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python%2Cts%2Cjs%2Cjava%2Cscala&theme=light"><img width="273" height="48" src="https://skillicons.dev/icons?i=python,ts,js,java,scala&theme=light" alt="Python, TypeScript, JavaScript, Java, Scala"></picture> |
-| Backend & data | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=django%2Cpostgres%2Cmysql&theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=django%2Cpostgres%2Cmysql&theme=light"><img width="161" height="48" src="https://skillicons.dev/icons?i=django,postgres,mysql&theme=light" alt="Django, PostgreSQL, MySQL"></picture> |
-| Frontend & mobile | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react%2Cangular%2Chtml%2Ccss&theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=react%2Cangular%2Chtml%2Ccss&theme=light"><img width="217" height="48" src="https://skillicons.dev/icons?i=react,angular,html,css&theme=light" alt="React Native, Angular, HTML, CSS"></picture> |
-| Cloud & tools | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=aws%2Cdocker%2Cgit%2Cgithub&theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=aws%2Cdocker%2Cgit%2Cgithub&theme=light"><img width="217" height="48" src="https://skillicons.dev/icons?i=aws,docker,git,github&theme=light" alt="AWS, Docker, Git, GitHub"></picture> |
-
-Also: Django REST · Expo · PySide6 · OCR · Ionic · Pandas · NumPy · Power BI
-
-**Soft skills:** Clear communication · Public speaking · Leadership · Teamwork · Organization and logistics
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stack-en-light.svg"><img src="assets/stack-en-light.svg" alt="Stack: Python, TypeScript, JavaScript, Java, Scala, Django, PostgreSQL, React Native, Angular, PySide6, AWS, Docker. Soft skills: communication, public speaking, leadership, teamwork and logistics" width="100%"></picture>
 
 <details>
 <summary><b>Coursework</b></summary>

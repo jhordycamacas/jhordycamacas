@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-es-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-es-light.svg"><img src="assets/banner-es-light.svg" alt="Jhordy Camacas, desarrollador de software en Ecuador, sobre fotos del Chimborazo, el Cotopaxi, Quito y el Quilotoa" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-es-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-es-light.svg"><img src="assets/banner-es-light.svg" alt="Jhordy Camacas, Full Stack Developer en Ecuador, sobre fotos del Chimborazo, el Cotopaxi, Quito y el Quilotoa" width="100%"></picture>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/jhordy-jos%C3%A9-camacas-duarte-aa7367321/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-es-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/btn-linkedin-es-light.svg"><img src="assets/btn-linkedin-es-light.svg" alt="LinkedIn" height="40"></picture></a>&nbsp;
@@ -11,7 +11,7 @@
 
 ## Sobre mí
 
-Soy desarrollador de software en **Solnus S.A.** y estudiante de 5.º ciclo de Ingeniería en Ciencias de la Computación, en Ecuador. Me gusta construir productos que la gente usa de verdad: hoy trabajo en pagos digitales y chatbots que usan negocios reales todos los días.
+Soy **Full Stack Developer** en **Solnus S.A.** y estudiante de 5.º ciclo de Ingeniería en Ciencias de la Computación, en Ecuador. Me gusta construir productos que la gente usa de verdad: hoy trabajo en pagos digitales y chatbots que usan negocios reales todos los días.
 
 Fuera del código, lo mío son las personas. Tengo facilidad de palabra, disfruto explicar ideas técnicas de forma sencilla y me desenvuelvo con naturalidad como líder: organizar equipos, coordinar y sacar las cosas adelante. Por eso soy **AWS Student Builder** en la UTPL, donde me encargo de la logística de la comunidad, y actualmente me estoy preparando para obtener mis **certificaciones de AWS**.
 
@@ -19,9 +19,9 @@ Y me encanta viajar 🌄. Las fotos del banner son lugares de mi país que me in
 
 ## Experiencia
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experiencia-solnus-es-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/experiencia-solnus-es-light.svg"><img src="assets/experiencia-solnus-es-light.svg" alt="Solnus S.A.: desarrollador de software, julio de 2026 a la actualidad. Trabajo en PagoBox y en los chatbots de WhatsApp" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/experiencia-solnus-es-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/experiencia-solnus-es-light.svg"><img src="assets/experiencia-solnus-es-light.svg" alt="Solnus S.A.: Full Stack Developer, julio de 2026 a la actualidad. Trabajo en PagoBox y en los chatbots de WhatsApp" width="100%"></picture>
 
-En Solnus dedico la mayor parte de mi tiempo a **PagoBox**, una plataforma de cobros digitales para comercios. Trabajo tanto en la aplicación de escritorio como en la móvil: lectura automática de montos, cobros por QR y enlaces de pago, confirmación de pagos en tiempo real y la preparación de las aplicaciones para producción.
+En Solnus trabajé en **PagoBox**, una plataforma de cobros digitales para comercios, tanto en la aplicación de escritorio como en la móvil: lectura automática de montos, cobros por QR y enlaces de pago, y confirmación de pagos en tiempo real. Hoy PagoBox ya está en producción y me encargo de **actualizarlo y darle mantenimiento**.
 
 También desarrollo los **chatbots de WhatsApp** de la empresa, que atienden a los clientes y agendan citas de forma automática. Llevé el chatbot a un servicio propio e independiente, y lo conecto con el sistema de facturación cuando hace falta.
 
@@ -44,22 +44,13 @@ Además de mi trabajo, desarrollo **sitios web a medida para negocios locales**.
 ## Ahora mismo
 
 - ☁️ Preparándome para las certificaciones de AWS
-- 💳 Construyendo PagoBox en Solnus S.A.
+- 💳 Actualizando y dando mantenimiento a PagoBox en Solnus S.A.
 - 🤝 Coordinando la logística de AWS Student Builder en la UTPL
 - 🧭 Planeando el próximo viaje
 
-## Tecnologías
+## Tecnologías y habilidades
 
-| Área | Herramientas |
-|---|---|
-| Lenguajes | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=python%2Cts%2Cjs%2Cjava%2Cscala&theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=python%2Cts%2Cjs%2Cjava%2Cscala&theme=light"><img width="273" height="48" src="https://skillicons.dev/icons?i=python,ts,js,java,scala&theme=light" alt="Python, TypeScript, JavaScript, Java, Scala"></picture> |
-| Backend y datos | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=django%2Cpostgres%2Cmysql&theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=django%2Cpostgres%2Cmysql&theme=light"><img width="161" height="48" src="https://skillicons.dev/icons?i=django,postgres,mysql&theme=light" alt="Django, PostgreSQL, MySQL"></picture> |
-| Frontend y móvil | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=react%2Cangular%2Chtml%2Ccss&theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=react%2Cangular%2Chtml%2Ccss&theme=light"><img width="217" height="48" src="https://skillicons.dev/icons?i=react,angular,html,css&theme=light" alt="React Native, Angular, HTML, CSS"></picture> |
-| Cloud y herramientas | <picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=aws%2Cdocker%2Cgit%2Cgithub&theme=dark"><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=aws%2Cdocker%2Cgit%2Cgithub&theme=light"><img width="217" height="48" src="https://skillicons.dev/icons?i=aws,docker,git,github&theme=light" alt="AWS, Docker, Git, GitHub"></picture> |
-
-También: Django REST · Expo · PySide6 · OCR · Ionic · Pandas · NumPy · Power BI
-
-**Habilidades blandas:** Comunicación clara · Facilidad de palabra · Liderazgo · Trabajo en equipo · Organización y logística
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-es-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/stack-es-light.svg"><img src="assets/stack-es-light.svg" alt="Stack: Python, TypeScript, JavaScript, Java, Scala, Django, PostgreSQL, React Native, Angular, PySide6, AWS, Docker. Habilidades blandas: comunicación, facilidad de palabra, liderazgo, trabajo en equipo y logística" width="100%"></picture>
 
 <details>
 <summary><b>Trabajo académico</b></summary>

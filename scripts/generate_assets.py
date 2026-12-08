@@ -83,24 +83,33 @@ def chips_row(p, chips, x, y, size=12.5):
 COPY = {
     "es": {
         "banner_label": "Jhordy Camacas, desarrollador de software en Ecuador",
-        "eyebrow": "ECUADOR · SOFTWARE DEVELOPER",
+        "eyebrow": "ECUADOR · FULL STACK DEVELOPER",
         "subtitle": "Pagos digitales · Chatbots · Desarrollo web · Cloud",
-        "pill1": "Developer en Solnus S.A.",
+        "pill1": "Full Stack Developer en Solnus S.A.",
         "pill2": "AWS Student Builder · UTPL",
         "captions": ["Volcán Chimborazo", "Volcán Cotopaxi", "Centro histórico de Quito", "Laguna del Quilotoa"],
         "btn_mail": "Escríbeme",
         "btn_english": "Inglés B2",
         "btn_lang": "English",
         "lang_code": "EN",
-        "role": "Desarrollador de Software",
+        "role": "Full Stack Developer",
         "company": "Solnus S.A. · Ecuador · Soluciones de pagos y atención digital",
         "dates": "Jul 2026 – Presente",
         "focus": "EN QUÉ TRABAJO",
         "products": [
-            ("PagoBox", "Plataforma de cobros digitales para comercios,", "con aplicación de escritorio y móvil."),
+            ("PagoBox", "Plataforma de cobros digitales para comercios.", "Hoy la actualizo y le doy mantenimiento."),
             ("Chatbots de WhatsApp", "Atención y agendamiento automatizados", "para los clientes de la empresa."),
         ],
         "view": "Ver proyecto →",
+        "stack_title": "STACK Y HABILIDADES",
+        "stack": [
+            ("Lenguajes", ["Python", "TypeScript", "JavaScript", "Java", "Scala"]),
+            ("Backend", ["Django", "Django REST", "PostgreSQL", "MySQL"]),
+            ("Frontend y móvil", ["React Native", "Expo", "Angular", "Ionic", "HTML", "CSS"]),
+            ("Escritorio y datos", ["PySide6", "OCR", "Pandas", "NumPy", "Power BI"]),
+            ("Cloud", ["AWS", "Docker", "Git", "GitHub"]),
+            ("Habilidades blandas", ["Comunicación", "Facilidad de palabra", "Liderazgo", "Trabajo en equipo", "Logística"]),
+        ],
         "cards": {
             "card-aquarium": ("CLIENTE · LOJA", "Exotic D. Aquarium", [
                 "Sitio web que desarrollé y vendí a un acuario:",
@@ -119,24 +128,33 @@ COPY = {
     },
     "en": {
         "banner_label": "Jhordy Camacas, software developer in Ecuador",
-        "eyebrow": "ECUADOR · SOFTWARE DEVELOPER",
+        "eyebrow": "ECUADOR · FULL STACK DEVELOPER",
         "subtitle": "Digital payments · Chatbots · Web development · Cloud",
-        "pill1": "Developer at Solnus S.A.",
+        "pill1": "Full Stack Developer at Solnus S.A.",
         "pill2": "AWS Student Builder · UTPL",
         "captions": ["Chimborazo Volcano", "Cotopaxi Volcano", "Historic center of Quito", "Quilotoa Crater Lake"],
         "btn_mail": "Email me",
         "btn_english": "English B2",
         "btn_lang": "Español",
         "lang_code": "ES",
-        "role": "Software Developer",
+        "role": "Full Stack Developer",
         "company": "Solnus S.A. · Ecuador · Payments and digital customer service",
         "dates": "Jul 2026 – Present",
         "focus": "WHAT I WORK ON",
         "products": [
-            ("PagoBox", "Digital payment platform for merchants,", "with desktop and mobile apps."),
+            ("PagoBox", "Digital payment platform for merchants.", "I now maintain and keep it up to date."),
             ("WhatsApp chatbots", "Automated customer service and", "appointment booking for clients."),
         ],
         "view": "View project →",
+        "stack_title": "STACK AND SKILLS",
+        "stack": [
+            ("Languages", ["Python", "TypeScript", "JavaScript", "Java", "Scala"]),
+            ("Backend", ["Django", "Django REST", "PostgreSQL", "MySQL"]),
+            ("Frontend & mobile", ["React Native", "Expo", "Angular", "Ionic", "HTML", "CSS"]),
+            ("Desktop & data", ["PySide6", "OCR", "Pandas", "NumPy", "Power BI"]),
+            ("Cloud", ["AWS", "Docker", "Git", "GitHub"]),
+            ("Soft skills", ["Communication", "Public speaking", "Leadership", "Teamwork", "Logistics"]),
+        ],
         "cards": {
             "card-aquarium": ("CLIENT · LOJA", "Exotic D. Aquarium", [
                 "Website I built and sold to an aquarium store:",
@@ -392,11 +410,43 @@ def card(p, c, key):
 
 
 # ---------------------------------------------------------------------------
+# Stack card: quiet text chips instead of colorful logos
+# ---------------------------------------------------------------------------
+
+STACK_W, STACK_ROW = 960, 46
+
+
+def stack(p, c):
+    rows = c["stack"]
+    h = 76 + len(rows) * STACK_ROW + 18
+    body = []
+    for i, (label, items) in enumerate(rows):
+        y = 76 + i * STACK_ROW
+        if i:
+            body.append(f'<rect x="40" y="{y - 10}" width="{STACK_W - 80}" height="1" fill="{p["border"]}"/>')
+        body.append(f'<text x="40" y="{y + 18}" font-size="14" font-weight="700" fill="{p["text"]}">{escape(label)}</text>')
+        body.append(f'<g font-size="12.5" font-weight="600" fill="{p["chip_text"]}">{chips_row(p, items, 230, y)}</g>')
+    body_svg = "\n    ".join(body)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {STACK_W} {h}" width="{STACK_W}" height="{h}" role="img" aria-label="{escape(c["stack_title"].capitalize())}">
+  <defs>
+    {gradients(p)}
+  </defs>
+  <rect x="0.75" y="0.75" width="{STACK_W - 1.5}" height="{h - 1.5}" rx="18" fill="url(#surface)" stroke="{p["frame"]}" stroke-width="1.5"/>
+  <rect x="40" y="36" width="28" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="78" y="41" font-family="{SANS}" font-size="12" font-weight="700" letter-spacing="2.5" fill="{p["accent"]}">{escape(c["stack_title"])}</text>
+  <g font-family="{SANS}">
+    {body_svg}
+  </g>
+</svg>
+"""
+
+
+# ---------------------------------------------------------------------------
 # Entry point
 # ---------------------------------------------------------------------------
 
 def build():
-    assets = {"banner": banner, "experiencia-solnus": experience}
+    assets = {"banner": banner, "experiencia-solnus": experience, "stack": stack}
     for name, (label, icon) in BUTTONS.items():
         assets[name] = lambda p, c, label=label, icon=icon: button(p, c, label, icon)
     for key in COPY["es"]["cards"]:

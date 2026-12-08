@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370" width="960" height="370" role="img" aria-label="Stack y habilidades">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fbf9"/><stop offset="1" stop-color="#eaf3ee"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f6f58"/><stop offset="1" stop-color="#5e9a83"/></linearGradient><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f2f8f5"/></linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="958.5" height="368.5" rx="18" fill="url(#surface)" stroke="#b9d3c7" stroke-width="1.5"/>
+  <rect x="40" y="36" width="28" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="78" y="41" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="2.5" fill="#2f6f58">STACK Y HABILIDADES</text>
+  <g font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif">
+    <text x="40" y="94" font-size="14" font-weight="700" fill="#1b2a25">Lenguajes</text>
+    <g font-size="12.5" font-weight="600" fill="#245744"><rect x="230" y="76" width="68" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="264.0" y="93.5" text-anchor="middle">Python</text>
+    <rect x="306" y="76" width="96" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="354.0" y="93.5" text-anchor="middle">TypeScript</text>
+    <rect x="410" y="76" width="96" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="458.0" y="93.5" text-anchor="middle">JavaScript</text>
+    <rect x="514" y="76" width="54" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="541.0" y="93.5" text-anchor="middle">Java</text>
+    <rect x="576" y="76" width="61" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="606.5" y="93.5" text-anchor="middle">Scala</text></g>
+    <rect x="40" y="112" width="880" height="1" fill="#cfe0d8"/>
+    <text x="40" y="140" font-size="14" font-weight="700" fill="#1b2a25">Backend</text>
+    <g font-size="12.5" font-weight="600" fill="#245744"><rect x="230" y="122" width="68" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="264.0" y="139.5" text-anchor="middle">Django</text>
+    <rect x="306" y="122" width="103" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="357.5" y="139.5" text-anchor="middle">Django REST</text>
+    <rect x="417" y="122" width="96" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="465.0" y="139.5" text-anchor="middle">PostgreSQL</text>
+    <rect x="521" y="122" width="61" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="551.5" y="139.5" text-anchor="middle">MySQL</text></g>
+    <rect x="40" y="158" width="880" height="1" fill="#cfe0d8"/>
+    <text x="40" y="186" font-size="14" font-weight="700" fill="#1b2a25">Frontend y móvil</text>
+    <g font-size="12.5" font-weight="600" fill="#245744"><rect x="230" y="168" width="110" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="285.0" y="185.5" text-anchor="middle">React Native</text>
+    <rect x="348" y="168" width="54" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="375.0" y="185.5" text-anchor="middle">Expo</text>
+    <rect x="410" y="168" width="75" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="447.5" y="185.5" text-anchor="middle">Angular</text>
+    <rect x="493" y="168" width="61" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="523.5" y="185.5" text-anchor="middle">Ionic</text>
+    <rect x="562" y="168" width="54" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="589.0" y="185.5" text-anchor="middle">HTML</text>
+    <rect x="624" y="168" width="47" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="647.5" y="185.5" text-anchor="middle">CSS</text></g>
+    <rect x="40" y="204" width="880" height="1" fill="#cfe0d8"/>
+    <text x="40" y="232" font-size="14" font-weight="700" fill="#1b2a25">Escritorio y datos</text>
+    <g font-size="12.5" font-weight="600" fill="#245744"><rect x="230" y="214" width="75" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="267.5" y="231.5" text-anchor="middle">PySide6</text>
+    <rect x="313" y="214" width="47" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="336.5" y="231.5" text-anchor="middle">OCR</text>
+    <rect x="368" y="214" width="68" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="402.0" y="231.5" text-anchor="middle">Pandas</text>
+    <rect x="444" y="214" width="61" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="474.5" y="231.5" text-anchor="middle">NumPy</text>
+    <rect x="513" y="214" width="82" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="554.0" y="231.5" text-anchor="middle">Power BI</text></g>
+    <rect x="40" y="250" width="880" height="1" fill="#cfe0d8"/>
+    <text x="40" y="278" font-size="14" font-weight="700" fill="#1b2a25">Cloud</text>
+    <g font-size="12.5" font-weight="600" fill="#245744"><rect x="230" y="260" width="47" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="253.5" y="277.5" text-anchor="middle">AWS</text>
+    <rect x="285" y="260" width="68" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="319.0" y="277.5" text-anchor="middle">Docker</text>
+    <rect x="361" y="260" width="47" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="384.5" y="277.5" text-anchor="middle">Git</text>
+    <rect x="416" y="260" width="68" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="450.0" y="277.5" text-anchor="middle">GitHub</text></g>
+    <rect x="40" y="296" width="880" height="1" fill="#cfe0d8"/>
+    <text x="40" y="324" font-size="14" font-weight="700" fill="#1b2a25">Habilidades blandas</text>
+    <g font-size="12.5" font-weight="600" fill="#245744"><rect x="230" y="306" width="110" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="285.0" y="323.5" text-anchor="middle">Comunicación</text>
+    <rect x="348" y="306" width="166" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="431.0" y="323.5" text-anchor="middle">Facilidad de palabra</text>
+    <rect x="522" y="306" width="89" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="566.5" y="323.5" text-anchor="middle">Liderazgo</text>
+    <rect x="619" y="306" width="145" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="691.5" y="323.5" text-anchor="middle">Trabajo en equipo</text>
+    <rect x="772" y="306" width="89" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="816.5" y="323.5" text-anchor="middle">Logística</text></g>
+  </g>
+</svg>
