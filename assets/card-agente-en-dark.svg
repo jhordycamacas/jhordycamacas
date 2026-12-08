@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" role="img" aria-label="AI agent for teachers">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc4a4"/><stop offset="1" stop-color="#b5e0cc"/></linearGradient><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b22"/><stop offset="1" stop-color="#12171e"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e9c8a"/><stop offset="1" stop-color="#a3c2b5"/></linearGradient><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b22"/><stop offset="1" stop-color="#12171e"/></linearGradient>
   </defs>
   <style>
     .swim { animation: swim 5s ease-in-out infinite alternate; }
@@ -30,16 +30,16 @@
 </style>
   <rect x="0.75" y="0.75" width="478.5" height="228.5" rx="16" fill="url(#surface)" stroke="#30363d" stroke-width="1.5"/>
   <circle cx="396" cy="100" r="54" fill="#1f252d"/>
-  <g transform="translate(396 100)"><line x1="-14" y1="-22" x2="-14" y2="-30" stroke="#7cc4a4" stroke-width="2"/><circle cx="-14" cy="-32" r="3" fill="#7cc4a4"/>
-      <rect x="-36" y="-22" width="44" height="36" rx="10" fill="#161b22" stroke="#7cc4a4" stroke-width="2.2"/>
-      <circle class="blink" cx="-22" cy="-6" r="3.5" fill="#7cc4a4"/><circle class="blink" cx="-6" cy="-6" r="3.5" fill="#7cc4a4"/>
-      <path d="M-22 5 q8 5 16 0" fill="none" stroke="#7cc4a4" stroke-width="2" stroke-linecap="round"/>
-      <rect x="14" y="-16" width="28" height="36" rx="4" fill="#161b22" stroke="#7cc4a4" stroke-width="2"/>
-      <path d="M19 -8 h18 M19 -2 h12" stroke="#7cc4a4" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
-      <path class="check" d="M20 8 l5 5 l11 -12" fill="none" stroke="#7cc4a4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="float" d="M-40 -30 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#7cc4a4"/></g>
+  <g transform="translate(396 100)"><line x1="-14" y1="-22" x2="-14" y2="-30" stroke="#6e9c8a" stroke-width="2"/><circle cx="-14" cy="-32" r="3" fill="#6e9c8a"/>
+      <rect x="-36" y="-22" width="44" height="36" rx="10" fill="#161b22" stroke="#6e9c8a" stroke-width="2.2"/>
+      <circle class="blink" cx="-22" cy="-6" r="3.5" fill="#6e9c8a"/><circle class="blink" cx="-6" cy="-6" r="3.5" fill="#6e9c8a"/>
+      <path d="M-22 5 q8 5 16 0" fill="none" stroke="#6e9c8a" stroke-width="2" stroke-linecap="round"/>
+      <rect x="14" y="-16" width="28" height="36" rx="4" fill="#161b22" stroke="#6e9c8a" stroke-width="2"/>
+      <path d="M19 -8 h18 M19 -2 h12" stroke="#6e9c8a" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.6"/>
+      <path class="check" d="M20 8 l5 5 l11 -12" fill="none" stroke="#6e9c8a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="float" d="M-40 -30 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 z" fill="#6e9c8a"/></g>
   <rect x="28" y="30" width="28" height="3" rx="1.5" fill="url(#accent)"/>
-  <text x="66" y="35" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2" fill="#7cc4a4">UNIVERSITY</text>
+  <text x="66" y="35" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2" fill="#6e9c8a">UNIVERSITY</text>
   <text x="28" y="72" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e6edf3">AI agent for teachers</text>
   <g font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1">
     <text x="28" y="108">Assistant that generates and</text>

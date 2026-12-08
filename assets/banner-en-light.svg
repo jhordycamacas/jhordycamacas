@@ -50,13 +50,13 @@
     <rect width="1280" height="440" fill="url(#shade)"/>
     <rect width="1280" height="440" fill="url(#floor)"/>
 
-    <rect x="72" y="118" width="36" height="2" fill="#8cc7ae"/>
-    <text x="120" y="124" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="3.5" fill="#c4e3d5">ECUADOR · FULL STACK DEVELOPER</text>
+    <rect x="72" y="118" width="36" height="2" fill="#7fa898"/>
+    <text x="120" y="124" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="3.5" fill="#c3d4cc">ECUADOR · FULL STACK DEVELOPER</text>
     <text x="70" y="200" font-family="'Cormorant Garamond', Georgia, 'Times New Roman', serif" font-size="72" font-weight="600" fill="#f4f8f6">Jhordy Camacas</text>
     <text x="72" y="248" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="22" fill="#d6e6df">Digital payments · Chatbots · Web development · Cloud</text>
     <g font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#eef4f1">
-      <rect x="72" y="282" width="346" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#8cc7ae" stroke-opacity="0.6"/>
-      <circle cx="92" cy="299" r="5" fill="#8cc7ae"/>
+      <rect x="72" y="282" width="346" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#7fa898" stroke-opacity="0.6"/>
+      <circle cx="92" cy="299" r="5" fill="#7fa898"/>
       <text x="106" y="304">Full Stack Developer at Solnus S.A.</text>
       <rect x="430" y="282" width="258" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.25"/>
       <text x="450" y="304">AWS Student Builder · UTPL</text>

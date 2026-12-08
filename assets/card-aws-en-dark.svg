@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" width="480" height="230" role="img" aria-label="AWS Student Builder">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc4a4"/><stop offset="1" stop-color="#b5e0cc"/></linearGradient><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b22"/><stop offset="1" stop-color="#12171e"/></linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#161b22"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e9c8a"/><stop offset="1" stop-color="#a3c2b5"/></linearGradient><linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b22"/><stop offset="1" stop-color="#12171e"/></linearGradient>
   </defs>
   <style>
     .swim { animation: swim 5s ease-in-out infinite alternate; }
@@ -30,13 +30,13 @@
 </style>
   <rect x="0.75" y="0.75" width="478.5" height="228.5" rx="16" fill="url(#surface)" stroke="#30363d" stroke-width="1.5"/>
   <circle cx="396" cy="100" r="54" fill="#1f252d"/>
-  <g transform="translate(396 100)"><path d="M-30 12 H18 A14 14 0 0 0 16 -16 A20 20 0 0 0 -22 -12 A13 13 0 0 0 -30 12 Z" fill="none" stroke="#7cc4a4" stroke-width="2.2" stroke-linejoin="round"/>
-      <g class="float"><path d="M-6 6 V-10 M-12 -4 L-6 -10 L0 -4" fill="none" stroke="#7cc4a4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <path d="M22 22 l-4 14 l6 -4 l6 4 l-4 -14" fill="#7cc4a4" fill-opacity="0.55"/>
-      <circle cx="24" cy="18" r="11" fill="#7cc4a4"/>
+  <g transform="translate(396 100)"><path d="M-30 12 H18 A14 14 0 0 0 16 -16 A20 20 0 0 0 -22 -12 A13 13 0 0 0 -30 12 Z" fill="none" stroke="#6e9c8a" stroke-width="2.2" stroke-linejoin="round"/>
+      <g class="float"><path d="M-6 6 V-10 M-12 -4 L-6 -10 L0 -4" fill="none" stroke="#6e9c8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M22 22 l-4 14 l6 -4 l6 4 l-4 -14" fill="#6e9c8a" fill-opacity="0.55"/>
+      <circle cx="24" cy="18" r="11" fill="#6e9c8a"/>
       <path d="M19 18 l4 4 l7 -8" fill="none" stroke="#161b22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
   <rect x="28" y="30" width="28" height="3" rx="1.5" fill="url(#accent)"/>
-  <text x="66" y="35" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2" fill="#7cc4a4">UTPL · LOGISTICS</text>
+  <text x="66" y="35" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="2" fill="#6e9c8a">UTPL · LOGISTICS</text>
   <text x="28" y="72" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#e6edf3">AWS Student Builder</text>
   <g font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="15" fill="#9198a1">
     <text x="28" y="108">I run logistics for the student</text>

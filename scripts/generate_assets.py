@@ -31,11 +31,11 @@ DARK = {
     "name": "dark",
     # neutral graphite surfaces (GitHub dark family); jade only as accent
     "bg1": "#0d1117", "bg2": "#161b22",
-    "accent": "#7cc4a4", "highlight": "#b5e0cc",
+    "accent": "#6e9c8a", "highlight": "#a3c2b5",
     "text": "#e6edf3", "muted": "#9198a1", "border": "#2a3038",
     "surface1": "#161b22", "surface2": "#12171e",
     "chip_bg": "#1f252d", "chip_text": "#d1d9e0",
-    "icon": "#7cc4a4", "tile": "#1b2129", "frame": "#30363d",
+    "icon": "#6e9c8a", "tile": "#1b2129", "frame": "#30363d",
 }
 
 LIGHT = {
@@ -414,13 +414,13 @@ def banner(p, c):
     <rect width="{BANNER_W}" height="{BANNER_H}" fill="url(#shade)"/>
     <rect width="{BANNER_W}" height="{BANNER_H}" fill="url(#floor)"/>
 
-    <rect x="72" y="118" width="36" height="2" fill="#8cc7ae"/>
-    <text x="120" y="124" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="3.5" fill="#c4e3d5">{escape(c["eyebrow"])}</text>
+    <rect x="72" y="118" width="36" height="2" fill="#7fa898"/>
+    <text x="120" y="124" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="3.5" fill="#c3d4cc">{escape(c["eyebrow"])}</text>
     <text x="70" y="200" font-family="{SERIF}" font-size="72" font-weight="600" fill="#f4f8f6">Jhordy Camacas</text>
     <text x="72" y="248" font-family="{SANS}" font-size="22" fill="#d6e6df">{escape(c["subtitle"])}</text>
     <g font-family="{SANS}" font-size="15" font-weight="600" fill="#eef4f1">
-      <rect x="72" y="282" width="{w1}" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#8cc7ae" stroke-opacity="0.6"/>
-      <circle cx="92" cy="299" r="5" fill="#8cc7ae"/>
+      <rect x="72" y="282" width="{w1}" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#7fa898" stroke-opacity="0.6"/>
+      <circle cx="92" cy="299" r="5" fill="#7fa898"/>
       <text x="106" y="304">{escape(c["pill1"])}</text>
       <rect x="{x2}" y="282" width="{w2}" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.25"/>
       <text x="{x2 + 20}" y="304">{escape(c["pill2"])}</text>
