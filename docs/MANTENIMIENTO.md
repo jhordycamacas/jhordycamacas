@@ -6,8 +6,9 @@ Guía para mantener el README del perfil. GitHub solo muestra `README.md` en el 
 
 | Ruta | Qué es |
 |---|---|
-| `README.md` | Página del perfil. |
-| `assets/*-light.svg`, `assets/*-dark.svg` | Imágenes generadas (banner, botones, tarjeta de experiencia, tarjetas de proyectos). **No se editan a mano.** |
+| `README.md` | Página del perfil (español). |
+| `README.en.md` | Versión en inglés. El botón **English / Español** enlaza una con otra. |
+| `assets/<nombre>-<es\|en>-<light\|dark>.svg` | Imágenes generadas por idioma y tema (banner, botones, tarjeta de Solnus, tarjetas de roles y proyectos). **No se editan a mano.** |
 | `assets/photos/*.jpg` | Fotos del banner (1280×440, JPEG ~60 de calidad). El generador las incrusta en base64 dentro del banner. |
 | `scripts/generate_assets.py` | Única fuente de la paleta y del diseño de todas las imágenes. |
 | `scripts/validate_readme.py` | Pruebas del README y de los assets. |
@@ -25,7 +26,9 @@ Guía para mantener el README del perfil. GitHub solo muestra `README.md` en el 
 
 **Cambiar las fotos del banner**: guardar la foto recortada en `assets/photos/`, agregarla a `SLIDES` en `generate_assets.py`, regenerar y actualizar los créditos al pie del `README.md`. Usar solo fotos con licencia libre (Wikimedia Commons) y citar autor y licencia.
 
-**Actualizar la experiencia**: editar `PRODUCTS` y la función `experience()` en `generate_assets.py`, y la lista de logros bajo `## Experiencia` en el `README.md`. No nombrar clientes, bancos ni datos internos de la empresa.
+**Cambiar textos de las imágenes**: todos están en el diccionario `COPY` de `generate_assets.py`, con una entrada `es` y otra `en`. Cambiar siempre los dos idiomas.
+
+**Cambiar textos del README**: editar `README.md` y `README.en.md` a la vez, con el mismo orden de secciones. Hablar de Solnus en prosa y en términos generales: no nombrar clientes, bancos, versiones ni datos internos de la empresa.
 
 ## Modo claro y oscuro
 

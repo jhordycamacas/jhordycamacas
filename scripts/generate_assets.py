@@ -1,12 +1,13 @@
-"""Generate every themed SVG asset used by the profile README.
+"""Generate every themed, localized SVG asset used by the profile READMEs.
 
-Each asset is rendered twice, once per palette, into ``assets/<name>-dark.svg``
-and ``assets/<name>-light.svg``. The README switches between them with
-``<picture>`` + ``prefers-color-scheme``.
+Each asset is rendered once per language and per palette into
+``assets/<name>-<lang>-<theme>.svg`` (for example ``banner-es-dark.svg``).
+``README.md`` (Spanish) and ``README.en.md`` (English) switch between the
+themes with ``<picture>`` + ``prefers-color-scheme``.
 
 The banner embeds the photos in ``assets/photos/`` as base64 so GitHub can
 render them inside an ``<img>`` (external references are blocked there).
-Photo credits live in the README footer and in ``docs/MANTENIMIENTO.md``.
+Photo credits live in the README footers and in ``docs/MANTENIMIENTO.md``.
 
 Run from anywhere:  python -I scripts/generate_assets.py
 """
@@ -20,6 +21,7 @@ ASSETS = ROOT / "assets"
 PHOTOS = ASSETS / "photos"
 SANS = "'Segoe UI', 'Inter', Helvetica, Arial, sans-serif"
 SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
+LANGS = ("es", "en")
 
 # ---------------------------------------------------------------------------
 # Palettes: soft jade (dark / light)
@@ -31,16 +33,16 @@ DARK = {
     "text": "#eef4f1", "muted": "#a9bcb4", "border": "#2b3d36",
     "surface1": "#131e1b", "surface2": "#18271f",
     "chip_bg": "#1d2e28", "chip_text": "#c4e3d5",
-    "icon": "#8cc7ae", "tile": "#1a2a24",
+    "icon": "#8cc7ae", "tile": "#1a2a24", "frame": "#2b3d36",
 }
 
 LIGHT = {
     "bg1": "#f8fbf9", "bg2": "#eaf3ee",
-    "accent": "#3f7d66", "highlight": "#6aa58c",
-    "text": "#1b2a25", "muted": "#55675f", "border": "#cfe0d8",
-    "surface1": "#ffffff", "surface2": "#f3f8f5",
-    "chip_bg": "#e6f1ec", "chip_text": "#2c5b4a",
-    "icon": "#3f7d66", "tile": "#f1f7f4",
+    "accent": "#2f6f58", "highlight": "#5e9a83",
+    "text": "#1b2a25", "muted": "#4e6158", "border": "#cfe0d8",
+    "surface1": "#ffffff", "surface2": "#f2f8f5",
+    "chip_bg": "#e6f1ec", "chip_text": "#245744",
+    "icon": "#2f6f58", "tile": "#f5faf7", "frame": "#b9d3c7",
 }
 
 THEMES = {"dark": DARK, "light": LIGHT}
@@ -52,13 +54,20 @@ def gradients(p):
         f'<stop offset="0" stop-color="{p["bg1"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>'
         f'<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">'
         f'<stop offset="0" stop-color="{p["accent"]}"/><stop offset="1" stop-color="{p["highlight"]}"/></linearGradient>'
+        f'<linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="{p["surface1"]}"/><stop offset="1" stop-color="{p["surface2"]}"/></linearGradient>'
     )
+
+
+def text_width(text, size):
+    """Rough width of Segoe UI text, good enough to size pills."""
+    return len(text) * size * 0.56
 
 
 def chips_row(p, chips, x, y, size=12.5):
     out = []
     for chip in chips:
-        w = round(len(chip) * size * 0.6 + 24)
+        w = round(text_width(chip, size) + 26)
         out.append(
             f'<rect x="{x}" y="{y}" width="{w}" height="26" rx="13" fill="{p["chip_bg"]}" stroke="{p["border"]}"/>'
             f'<text x="{x + w / 2}" y="{y + 17.5}" text-anchor="middle">{escape(chip)}</text>'
@@ -68,19 +77,93 @@ def chips_row(p, chips, x, y, size=12.5):
 
 
 # ---------------------------------------------------------------------------
+# Copy (Spanish / English)
+# ---------------------------------------------------------------------------
+
+COPY = {
+    "es": {
+        "banner_label": "Jhordy Camacas, desarrollador de software en Ecuador",
+        "eyebrow": "ECUADOR · SOFTWARE DEVELOPER",
+        "subtitle": "Pagos digitales · Chatbots · Desarrollo web · Cloud",
+        "pill1": "Developer en Solnus S.A.",
+        "pill2": "AWS Student Builder · UTPL",
+        "captions": ["Volcán Chimborazo", "Volcán Cotopaxi", "Centro histórico de Quito", "Laguna del Quilotoa"],
+        "btn_mail": "Escríbeme",
+        "btn_english": "Inglés B2",
+        "btn_lang": "English",
+        "lang_code": "EN",
+        "role": "Desarrollador de Software",
+        "company": "Solnus S.A. · Ecuador · Soluciones de pagos y atención digital",
+        "dates": "Jul 2026 – Presente",
+        "focus": "EN QUÉ TRABAJO",
+        "products": [
+            ("PagoBox", "Plataforma de cobros digitales para comercios,", "con aplicación de escritorio y móvil."),
+            ("Chatbots de WhatsApp", "Atención y agendamiento automatizados", "para los clientes de la empresa."),
+        ],
+        "view": "Ver proyecto →",
+        "cards": {
+            "card-aquarium": ("CLIENTE · LOJA", "Exotic D. Aquarium", [
+                "Sitio web que desarrollé y vendí a un acuario:",
+                "catálogo con buscador, fichas por producto y",
+                "contacto directo por WhatsApp."], ["JavaScript", "HTML", "CSS"]),
+            "card-etl": ("PROYECTO PERSONAL", "Pipeline ETL de streaming", [
+                "Extracción, transformación y carga hacia una",
+                "base de datos relacional, organizado por capas."], ["Scala 3", "JDBC", "MySQL"]),
+            "card-agente": ("UNIVERSIDAD", "Agente IA para docentes", [
+                "Asistente que genera y valida recursos",
+                "didácticos para docentes universitarios."], ["IA generativa", "Agentes", "Educación"]),
+            "card-aws": ("UTPL · LOGÍSTICA", "AWS Student Builder", [
+                "Me encargo de la logística de la comunidad.",
+                "En camino a mis certificaciones de AWS."], ["AWS", "Liderazgo", "Comunidad"]),
+        },
+    },
+    "en": {
+        "banner_label": "Jhordy Camacas, software developer in Ecuador",
+        "eyebrow": "ECUADOR · SOFTWARE DEVELOPER",
+        "subtitle": "Digital payments · Chatbots · Web development · Cloud",
+        "pill1": "Developer at Solnus S.A.",
+        "pill2": "AWS Student Builder · UTPL",
+        "captions": ["Chimborazo Volcano", "Cotopaxi Volcano", "Historic center of Quito", "Quilotoa Crater Lake"],
+        "btn_mail": "Email me",
+        "btn_english": "English B2",
+        "btn_lang": "Español",
+        "lang_code": "ES",
+        "role": "Software Developer",
+        "company": "Solnus S.A. · Ecuador · Payments and digital customer service",
+        "dates": "Jul 2026 – Present",
+        "focus": "WHAT I WORK ON",
+        "products": [
+            ("PagoBox", "Digital payment platform for merchants,", "with desktop and mobile apps."),
+            ("WhatsApp chatbots", "Automated customer service and", "appointment booking for clients."),
+        ],
+        "view": "View project →",
+        "cards": {
+            "card-aquarium": ("CLIENT · LOJA", "Exotic D. Aquarium", [
+                "Website I built and sold to an aquarium store:",
+                "searchable catalog, product pages and",
+                "direct contact through WhatsApp."], ["JavaScript", "HTML", "CSS"]),
+            "card-etl": ("PERSONAL PROJECT", "Streaming ETL pipeline", [
+                "Extraction, transformation and loading into a",
+                "relational database, organized in layers."], ["Scala 3", "JDBC", "MySQL"]),
+            "card-agente": ("UNIVERSITY", "AI agent for teachers", [
+                "Assistant that generates and validates",
+                "teaching materials for university faculty."], ["Generative AI", "Agents", "Education"]),
+            "card-aws": ("UTPL · LOGISTICS", "AWS Student Builder", [
+                "I run logistics for the student community.",
+                "Currently working on my AWS certifications."], ["AWS", "Leadership", "Community"]),
+        },
+    },
+}
+
+LINKED_CARDS = {"card-aquarium", "card-etl"}
+
+# ---------------------------------------------------------------------------
 # Banner: Ecuador photos with crossfade + Ken Burns
 # ---------------------------------------------------------------------------
 
 BANNER_W, BANNER_H = 1280, 440
 SLIDE_SECONDS = 7
-
-# (file, caption) in display order
-SLIDES = [
-    ("chimborazo", "Volcán Chimborazo"),
-    ("cotopaxi", "Volcán Cotopaxi"),
-    ("quito", "Centro histórico de Quito"),
-    ("quilotoa", "Laguna del Quilotoa"),
-]
+SLIDES = ["chimborazo", "cotopaxi", "quito", "quilotoa"]
 
 
 def photo_uri(name):
@@ -88,11 +171,12 @@ def photo_uri(name):
     return f"data:image/jpeg;base64,{data}"
 
 
-def banner(p):
+def banner(p, c):
     n = len(SLIDES)
     cycle = n * SLIDE_SECONDS
+    show = 100 / n
     slides = []
-    for i, (name, caption) in enumerate(SLIDES):
+    for i, (name, caption) in enumerate(zip(SLIDES, c["captions"])):
         # offset by 1.5 s so the previous slide has fully faded out at t=0
         delay = -((n - i) % n) * SLIDE_SECONDS - 1.5
         kb = "kbA" if i % 2 == 0 else "kbB"
@@ -104,9 +188,10 @@ def banner(p):
             f'</g>'
         )
     slides_svg = "\n    ".join(slides)
-    # fade keyframes in percent of the full cycle
-    show = 100 / n
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BANNER_W} {BANNER_H}" width="{BANNER_W}" height="{BANNER_H}" role="img" aria-label="Jhordy Camacas, desarrollador de software en Ecuador">
+    w1 = round(text_width(c["pill1"], 15) + 52)
+    w2 = round(text_width(c["pill2"], 15) + 40)
+    x2 = 72 + w1 + 12
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BANNER_W} {BANNER_H}" width="{BANNER_W}" height="{BANNER_H}" role="img" aria-label="{escape(c["banner_label"])}">
   <defs>
     {gradients(p)}
     <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
@@ -155,24 +240,22 @@ def banner(p):
     <rect width="{BANNER_W}" height="{BANNER_H}" fill="url(#shade)"/>
     <rect width="{BANNER_W}" height="{BANNER_H}" fill="url(#floor)"/>
 
-    <g>
-      <rect x="72" y="118" width="36" height="2" fill="#8cc7ae"/>
-      <text x="120" y="124" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="3.5" fill="#c4e3d5">ECUADOR · SOFTWARE DEVELOPER</text>
-    </g>
+    <rect x="72" y="118" width="36" height="2" fill="#8cc7ae"/>
+    <text x="120" y="124" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="3.5" fill="#c4e3d5">{escape(c["eyebrow"])}</text>
     <text x="70" y="200" font-family="{SERIF}" font-size="72" font-weight="600" fill="#f4f8f6">Jhordy Camacas</text>
-    <text x="72" y="248" font-family="{SANS}" font-size="22" fill="#d6e6df">Desarrollo web, móvil y de escritorio · Pagos digitales · Datos</text>
+    <text x="72" y="248" font-family="{SANS}" font-size="22" fill="#d6e6df">{escape(c["subtitle"])}</text>
     <g font-family="{SANS}" font-size="15" font-weight="600" fill="#eef4f1">
-      <rect x="72" y="282" width="196" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#8cc7ae" stroke-opacity="0.6"/>
+      <rect x="72" y="282" width="{w1}" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#8cc7ae" stroke-opacity="0.6"/>
       <circle cx="92" cy="299" r="5" fill="#8cc7ae"/>
-      <text x="106" y="304">Developer en Solnus</text>
-      <rect x="280" y="282" width="252" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.25"/>
-      <text x="300" y="304">Ing. Ciencias de la Computación</text>
+      <text x="106" y="304">{escape(c["pill1"])}</text>
+      <rect x="{x2}" y="282" width="{w2}" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="{x2 + 20}" y="304">{escape(c["pill2"])}</text>
     </g>
 
     <rect x="0" y="{BANNER_H - 4}" width="{BANNER_W}" height="4" fill="#ffffff" fill-opacity="0.12"/>
     <rect class="prog" x="0" y="{BANNER_H - 4}" width="{BANNER_W}" height="4" fill="url(#accent)"/>
   </g>
-  <rect x="0.75" y="0.75" width="{BANNER_W - 1.5}" height="{BANNER_H - 1.5}" rx="20" fill="none" stroke="{p["border"]}" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="{BANNER_W - 1.5}" height="{BANNER_H - 1.5}" rx="20" fill="none" stroke="{p["frame"]}" stroke-width="1.5"/>
 </svg>
 """
 
@@ -181,89 +264,89 @@ def banner(p):
 # Buttons
 # ---------------------------------------------------------------------------
 
-def icon_linkedin(p):
+def icon_linkedin(p, c):
     return ('<rect x="14" y="10" width="20" height="20" rx="4" fill="#0A66C2"/>'
             '<text x="24" y="25" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="800" fill="#fff">in</text>')
 
 
-def icon_mail(p):
+def icon_mail(p, c):
     return (f'<rect x="14" y="12" width="20" height="16" rx="3" fill="none" stroke="{p["icon"]}" stroke-width="2"/>'
             f'<path d="M15 14l9 7 9-7" fill="none" stroke="{p["icon"]}" stroke-width="2" stroke-linejoin="round"/>')
 
 
-def icon_globe(p):
+def icon_globe(p, c):
     s = p["icon"]
     return (f'<circle cx="24" cy="20" r="9.5" fill="none" stroke="{s}" stroke-width="2"/>'
             f'<ellipse cx="24" cy="20" rx="4" ry="9.5" fill="none" stroke="{s}" stroke-width="1.6"/>'
             f'<path d="M14.5 20h19" stroke="{s}" stroke-width="1.6"/>')
 
 
+def icon_lang(p, c):
+    return (f'<rect x="12" y="10" width="26" height="20" rx="5" fill="{p["accent"]}"/>'
+            f'<text x="25" y="24.5" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="800" fill="{p["surface1"]}">{c["lang_code"]}</text>')
+
+
 BUTTONS = {
-    "btn-linkedin": ("LinkedIn", icon_linkedin),
-    "btn-correo": ("Escríbeme", icon_mail),
-    "btn-ingles": ("Inglés B2", icon_globe),
+    "btn-linkedin": (lambda c: "LinkedIn", icon_linkedin),
+    "btn-correo": (lambda c: c["btn_mail"], icon_mail),
+    "btn-ingles": (lambda c: c["btn_english"], icon_globe),
+    "btn-idioma": (lambda c: c["btn_lang"], icon_lang),
 }
 
 
-def button(p, text, icon):
-    w = round(46 + len(text) * 7.8 + 16)
+def button(p, c, label, icon):
+    text = label(c)
+    w = round(46 + text_width(text, 15) * 1.05 + 18)
     t = escape(text)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 40" width="{w}" height="40" role="img" aria-label="{t}">
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="38.5" rx="20" fill="{p["surface1"]}" stroke="{p["border"]}" stroke-width="1.5"/>
-  {icon(p)}
-  <text x="44" y="25.5" font-family="{SANS}" font-size="15" font-weight="600" fill="{p["text"]}" letter-spacing="0.3">{t}</text>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="38.5" rx="20" fill="{p["surface1"]}" stroke="{p["frame"]}" stroke-width="1.5"/>
+  {icon(p, c)}
+  <text x="46" y="25.5" font-family="{SANS}" font-size="15" font-weight="600" fill="{p["text"]}" letter-spacing="0.3">{t}</text>
 </svg>
 """
 
 
 # ---------------------------------------------------------------------------
-# Experience card
+# Experience card (Solnus S.A.)
 # ---------------------------------------------------------------------------
 
 EXP_W, EXP_H = 960, 300
 
-PRODUCTS = [
-    ("PagoBox Desktop", "Cobros con OCR, QR y", "enlaces de pago"),
-    ("PagoBox Móvil", "NFC, push y reportes", "en tiempo real"),
-    ("Chatbot WhatsApp", "Servicio independiente", "con agenda de citas"),
-    ("ERP Billing", "Agenda médica y", "recordatorios"),
-]
 
-
-def experience(p):
+def experience(p, c):
     tiles, x = [], 40
-    tw = (EXP_W - 80 - 3 * 16) / 4
-    for name, l1, l2 in PRODUCTS:
+    tw = (EXP_W - 80 - 16) / 2
+    for name, l1, l2 in c["products"]:
         tiles.append(
             f'<rect x="{x:.1f}" y="150" width="{tw:.1f}" height="92" rx="12" fill="{p["tile"]}" stroke="{p["border"]}"/>'
-            f'<rect x="{x + 16:.1f}" y="166" width="22" height="3" rx="1.5" fill="{p["accent"]}"/>'
-            f'<text x="{x + 16:.1f}" y="192" font-size="16" font-weight="700" fill="{p["text"]}">{escape(name)}</text>'
-            f'<text x="{x + 16:.1f}" y="213" font-size="13" fill="{p["muted"]}">{escape(l1)}</text>'
-            f'<text x="{x + 16:.1f}" y="230" font-size="13" fill="{p["muted"]}">{escape(l2)}</text>'
+            f'<rect x="{x + 20:.1f}" y="166" width="22" height="3" rx="1.5" fill="{p["accent"]}"/>'
+            f'<text x="{x + 20:.1f}" y="193" font-size="18" font-weight="700" fill="{p["text"]}">{escape(name)}</text>'
+            f'<text x="{x + 20:.1f}" y="215" font-size="14" fill="{p["muted"]}">{escape(l1)}</text>'
+            f'<text x="{x + 20:.1f}" y="233" font-size="14" fill="{p["muted"]}">{escape(l2)}</text>'
         )
         x += tw + 16
     tiles_svg = "\n    ".join(tiles)
-    chips = chips_row(p, ["Python", "Django REST", "React Native", "PySide6", "PostgreSQL", "OCR"], 40, 258)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {EXP_W} {EXP_H}" width="{EXP_W}" height="{EXP_H}" role="img" aria-label="Solnus Technology, desarrollador de software, julio 2026 a la actualidad">
+    chips = chips_row(p, ["Python", "Django REST", "React Native", "PySide6", "PostgreSQL", "WhatsApp API"], 40, 258)
+    dw = round(text_width(c["dates"], 14) + 52)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {EXP_W} {EXP_H}" width="{EXP_W}" height="{EXP_H}" role="img" aria-label="Solnus S.A., {escape(c["role"])}, {escape(c["dates"])}">
   <defs>
     {gradients(p)}
-    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["surface1"]}"/><stop offset="1" stop-color="{p["surface2"]}"/></linearGradient>
   </defs>
   <style>
     .live {{ animation: live 2.4s ease-in-out infinite; }}
     @keyframes live {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
     @media (prefers-reduced-motion: reduce) {{ .live {{ animation: none; }} }}
   </style>
-  <rect x="0.75" y="0.75" width="{EXP_W - 1.5}" height="{EXP_H - 1.5}" rx="18" fill="url(#surface)" stroke="{p["border"]}" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="{EXP_W - 1.5}" height="{EXP_H - 1.5}" rx="18" fill="url(#surface)" stroke="{p["frame"]}" stroke-width="1.5"/>
   <rect x="40" y="36" width="64" height="64" rx="16" fill="{p["chip_bg"]}" stroke="{p["border"]}"/>
   <text x="72" y="81" text-anchor="middle" font-family="{SERIF}" font-size="38" font-weight="700" fill="{p["accent"]}">S</text>
   <g font-family="{SANS}">
-    <text x="124" y="62" font-size="24" font-weight="700" fill="{p["text"]}">Desarrollador de Software</text>
-    <text x="124" y="90" font-size="16" fill="{p["muted"]}">Solnus Technology · Ecuador · Software de facturación y pagos</text>
-    <rect x="{EXP_W - 220}" y="44" width="180" height="32" rx="16" fill="{p["chip_bg"]}" stroke="{p["border"]}"/>
-    <circle class="live" cx="{EXP_W - 200}" cy="60" r="5" fill="{p["accent"]}"/>
-    <text x="{EXP_W - 186}" y="65" font-size="14" font-weight="600" fill="{p["chip_text"]}">Jul 2026 – Presente</text>
-    <text x="40" y="132" font-size="12" font-weight="700" letter-spacing="2.5" fill="{p["accent"]}">PRODUCTOS EN LOS QUE TRABAJO</text>
+    <text x="124" y="62" font-size="24" font-weight="700" fill="{p["text"]}">{escape(c["role"])}</text>
+    <text x="124" y="90" font-size="16" fill="{p["muted"]}">{escape(c["company"])}</text>
+    <rect x="{EXP_W - 40 - dw}" y="44" width="{dw}" height="32" rx="16" fill="{p["chip_bg"]}" stroke="{p["border"]}"/>
+    <circle class="live" cx="{EXP_W - 40 - dw + 20}" cy="60" r="5" fill="{p["accent"]}"/>
+    <text x="{EXP_W - 40 - dw + 34}" y="65" font-size="14" font-weight="600" fill="{p["chip_text"]}">{escape(c["dates"])}</text>
+    <text x="40" y="132" font-size="12" font-weight="700" letter-spacing="2.5" fill="{p["accent"]}">{escape(c["focus"])}</text>
     {tiles_svg}
   </g>
   <g font-family="{SANS}" font-size="12.5" font-weight="600" fill="{p["chip_text"]}">
@@ -274,53 +357,36 @@ def experience(p):
 
 
 # ---------------------------------------------------------------------------
-# Project cards
+# Small cards (projects and roles)
 # ---------------------------------------------------------------------------
 
-CARDS = {
-    "card-aquarium": {
-        "title": "Exotic D. Aquarium",
-        "lines": [
-            "Sitio web para un acuario de Loja: catálogo con",
-            "buscador, fichas por producto y contacto por",
-            "WhatsApp. Tema claro u oscuro.",
-        ],
-        "chips": ["JavaScript", "HTML", "CSS"],
-    },
-    "card-etl": {
-        "title": "Pipeline ETL de streaming",
-        "lines": [
-            "Extracción, transformación y carga hacia una",
-            "base de datos relacional, organizado por capas.",
-        ],
-        "chips": ["Scala 3", "JDBC", "MySQL"],
-    },
-}
-
-CARD_W, CARD_H = 480, 220
+CARD_W, CARD_H = 480, 230
 
 
-def card(p, data):
-    t = escape(data["title"])
+def card(p, c, key):
+    eyebrow, title, lines, chips = c["cards"][key]
+    t = escape(title)
     desc = "\n".join(
-        f'    <text x="28" y="{94 + i * 22}">{escape(line)}</text>'
-        for i, line in enumerate(data["lines"])
+        f'    <text x="28" y="{108 + i * 22}">{escape(line)}</text>'
+        for i, line in enumerate(lines)
     )
+    link = (f'<text x="{CARD_W - 28}" y="200" text-anchor="end" font-family="{SANS}" font-size="14" '
+            f'font-weight="700" fill="{p["accent"]}">{escape(c["view"])}</text>') if key in LINKED_CARDS else ""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CARD_W} {CARD_H}" width="{CARD_W}" height="{CARD_H}" role="img" aria-label="{t}">
   <defs>
     {gradients(p)}
-    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["surface1"]}"/><stop offset="1" stop-color="{p["surface2"]}"/></linearGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="16" fill="url(#surface)" stroke="{p["border"]}" stroke-width="1.5"/>
-  <rect x="28" y="28" width="28" height="3" rx="1.5" fill="url(#accent)"/>
-  <text x="28" y="60" font-family="{SANS}" font-size="22" font-weight="700" fill="{p["text"]}">{t}</text>
+  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="16" fill="url(#surface)" stroke="{p["frame"]}" stroke-width="1.5"/>
+  <rect x="28" y="30" width="28" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="66" y="35" font-family="{SANS}" font-size="11.5" font-weight="700" letter-spacing="2" fill="{p["accent"]}">{escape(eyebrow)}</text>
+  <text x="28" y="72" font-family="{SANS}" font-size="22" font-weight="700" fill="{p["text"]}">{t}</text>
   <g font-family="{SANS}" font-size="15" fill="{p["muted"]}">
 {desc}
   </g>
   <g font-family="{SANS}" font-size="12.5" font-weight="600" fill="{p["chip_text"]}">
-    {chips_row(p, data["chips"], 28, 172)}
+    {chips_row(p, chips, 28, 182)}
   </g>
-  <text x="{CARD_W - 28}" y="190" text-anchor="end" font-family="{SANS}" font-size="14" font-weight="700" fill="{p["accent"]}">Ver proyecto →</text>
+  {link}
 </svg>
 """
 
@@ -331,10 +397,10 @@ def card(p, data):
 
 def build():
     assets = {"banner": banner, "experiencia-solnus": experience}
-    for name, (text, icon) in BUTTONS.items():
-        assets[name] = lambda p, text=text, icon=icon: button(p, text, icon)
-    for name, data in CARDS.items():
-        assets[name] = lambda p, data=data: card(p, data)
+    for name, (label, icon) in BUTTONS.items():
+        assets[name] = lambda p, c, label=label, icon=icon: button(p, c, label, icon)
+    for key in COPY["es"]["cards"]:
+        assets[key] = lambda p, c, key=key: card(p, c, key)
     return assets
 
 
@@ -344,10 +410,11 @@ def main():
         old.unlink()
     count = 0
     for name, render in build().items():
-        for theme, palette in THEMES.items():
-            out = ASSETS / f"{name}-{theme}.svg"
-            out.write_text(render(palette), encoding="utf-8", newline="\n")
-            count += 1
+        for lang in LANGS:
+            for theme, palette in THEMES.items():
+                out = ASSETS / f"{name}-{lang}-{theme}.svg"
+                out.write_text(render(palette, COPY[lang]), encoding="utf-8", newline="\n")
+                count += 1
     print(f"Generated {count} SVG files in {ASSETS}")
 
 

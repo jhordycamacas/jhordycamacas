@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 126 40" width="126" height="40" role="img" aria-label="English">
+  <rect x="0.75" y="0.75" width="124.5" height="38.5" rx="20" fill="#ffffff" stroke="#b9d3c7" stroke-width="1.5"/>
+  <rect x="12" y="10" width="26" height="20" rx="5" fill="#2f6f58"/><text x="25" y="24.5" text-anchor="middle" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">EN</text>
+  <text x="46" y="25.5" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b2a25" letter-spacing="0.3">English</text>
+</svg>

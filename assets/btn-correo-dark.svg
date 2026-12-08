@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 40" width="132" height="40" role="img" aria-label="Escríbeme">
-  <rect x="0.75" y="0.75" width="130.5" height="38.5" rx="20" fill="#131e1b" stroke="#2b3d36" stroke-width="1.5"/>
-  <rect x="14" y="12" width="20" height="16" rx="3" fill="none" stroke="#8cc7ae" stroke-width="2"/><path d="M15 14l9 7 9-7" fill="none" stroke="#8cc7ae" stroke-width="2" stroke-linejoin="round"/>
-  <text x="44" y="25.5" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#eef4f1" letter-spacing="0.3">Escríbeme</text>
-</svg>

@@ -26,7 +26,7 @@ stems = {f.stem.rsplit("-", 1)[0] for f in svgs}
 unpaired = [s for s in stems if not ((repo/"assets"/f"{s}-light.svg").exists() and (repo/"assets"/f"{s}-dark.svg").exists())]
 check(f"{len(stems)} assets have light+dark pairs", not unpaired, unpaired)
 
-readme = (repo / "README.md").read_text(encoding="utf-8")
+readme = "\n".join((repo / f).read_text(encoding="utf-8") for f in ("README.md", "README.en.md"))  # Spanish + English
 # 4. local references exist, no orphans
 local = set(re.findall(r'(?:src|srcset)="(assets/[^"]+)"', readme))
 missing = [p for p in local if not (repo / p).exists()]
