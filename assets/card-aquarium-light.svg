@@ -1,27 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220" role="img" aria-label="Exotic D. Aquarium">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4faf6"/><stop offset="1" stop-color="#dceee3"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b4332"/><stop offset="1" stop-color="#40916c"/></linearGradient>
-    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef7f1"/></linearGradient>
-    <clipPath id="clip"><rect width="480" height="220" rx="16"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fbf9"/><stop offset="1" stop-color="#eaf3ee"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f7d66"/><stop offset="1" stop-color="#6aa58c"/></linearGradient>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3f8f5"/></linearGradient>
   </defs>
-  <g clip-path="url(#clip)">
-    <rect width="480" height="220" fill="url(#surface)"/>
-    <rect width="480" height="5" fill="url(#accent)"/>
-  </g>
-  <rect x="0.75" y="0.75" width="478.5" height="218.5" rx="16" fill="none" stroke="#a9cfb9" stroke-width="1.5"/>
-  <!-- folder icon -->
-  <path d="M28 34a4 4 0 0 1 4-4h8l4 4h12a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4z" fill="none" stroke="#2d6a4f" stroke-width="2.2" stroke-linejoin="round"/>
-  <text x="72" y="51" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="800" fill="#0b2418">Exotic D. Aquarium</text>
-  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#3d5a4a">
+  <rect x="0.75" y="0.75" width="478.5" height="218.5" rx="16" fill="url(#surface)" stroke="#cfe0d8" stroke-width="1.5"/>
+  <rect x="28" y="28" width="28" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="28" y="60" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1b2a25">Exotic D. Aquarium</text>
+  <g font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="15" fill="#55675f">
     <text x="28" y="94">Sitio web para un acuario de Loja: catálogo con</text>
     <text x="28" y="116">buscador, fichas por producto y contacto por</text>
-    <text x="28" y="138">WhatsApp. Tema claro u oscuro. En desarrollo.</text>
+    <text x="28" y="138">WhatsApp. Tema claro u oscuro.</text>
   </g>
-  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b4332">
-    <rect x="28" y="172" width="98" height="26" rx="13" fill="#d8eee0" stroke="#a9cfb9"/><text x="77.0" y="189.5" text-anchor="middle">JavaScript</text>
-    <rect x="134" y="172" width="54" height="26" rx="13" fill="#d8eee0" stroke="#a9cfb9"/><text x="161.0" y="189.5" text-anchor="middle">HTML</text>
-    <rect x="196" y="172" width="46" height="26" rx="13" fill="#d8eee0" stroke="#a9cfb9"/><text x="219.0" y="189.5" text-anchor="middle">CSS</text>
+  <g font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2c5b4a">
+    <rect x="28" y="172" width="99" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="77.5" y="189.5" text-anchor="middle">JavaScript</text>
+    <rect x="135" y="172" width="54" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="162.0" y="189.5" text-anchor="middle">HTML</text>
+    <rect x="197" y="172" width="46" height="26" rx="13" fill="#e6f1ec" stroke="#cfe0d8"/><text x="220.0" y="189.5" text-anchor="middle">CSS</text>
   </g>
-  <text x="452" y="190" text-anchor="end" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#2d6a4f">Ver proyecto →</text>
+  <text x="452" y="190" text-anchor="end" font-family="'Segoe UI', 'Inter', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#3f7d66">Ver proyecto →</text>
 </svg>

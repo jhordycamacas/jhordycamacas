@@ -7,10 +7,10 @@ Guía para mantener el README del perfil. GitHub solo muestra `README.md` en el 
 | Ruta | Qué es |
 |---|---|
 | `README.md` | Página del perfil. |
-| `assets/*-light.svg`, `assets/*-dark.svg` | Imágenes generadas (banner, títulos, botones, tarjetas). **No se editan a mano.** |
+| `assets/*-light.svg`, `assets/*-dark.svg` | Imágenes generadas (banner, botones, tarjeta de experiencia, tarjetas de proyectos). **No se editan a mano.** |
+| `assets/photos/*.jpg` | Fotos del banner (1280×440, JPEG ~60 de calidad). El generador las incrusta en base64 dentro del banner. |
 | `scripts/generate_assets.py` | Única fuente de la paleta y del diseño de todas las imágenes. |
 | `scripts/validate_readme.py` | Pruebas del README y de los assets. |
-| `.github/workflows/snake.yml` | Genera la serpiente de contribuciones a diario en la rama `output`. |
 
 ## Tareas comunes
 
@@ -23,10 +23,9 @@ Guía para mantener el README del perfil. GitHub solo muestra `README.md` en el 
 
 **Agregar un proyecto**: añadir la tarjeta en `build()` de `generate_assets.py`, regenerar y referenciarla en el README con un `<picture>` (ver abajo).
 
-Los colores que **no** salen del script:
+**Cambiar las fotos del banner**: guardar la foto recortada en `assets/photos/`, agregarla a `SLIDES` en `generate_assets.py`, regenerar y actualizar los créditos al pie del `README.md`. Usar solo fotos con licencia libre (Wikimedia Commons) y citar autor y licencia.
 
-- Serpiente: parámetros `color_snake` y `color_dots` en `.github/workflows/snake.yml`.
-- Typing, stats y racha: parámetros en las URLs del `README.md`.
+**Actualizar la experiencia**: editar `PRODUCTS` y la función `experience()` en `generate_assets.py`, y la lista de logros bajo `## Experiencia` en el `README.md`. No nombrar clientes, bancos ni datos internos de la empresa.
 
 ## Modo claro y oscuro
 
@@ -46,9 +45,10 @@ Cada imagen usa este patrón. GitHub elige la fuente según el tema del visitant
 - **Dar `width` y `height` a las imágenes dentro de tablas**, o la celda puede recortarlas. En skillicons: ancho = `(n·300 − 44) · 48 / 256` para `n` íconos a 48 px de alto.
 - **GitHub no ejecuta JavaScript.** Toda la animación es CSS dentro de los SVG, y respeta `prefers-reduced-motion`.
 - **Los badges de shields.io siempre usan Verdana.** Por eso los botones son SVG propios.
-- **Servicios externos:**
-  - `github-readme-stats.vercel.app` está pausado (`DEPLOYMENT_PAUSED`). Se reemplazó por `github-profile-summary-cards` con los temas `merko` (oscuro) y `vue` (claro).
-  - Ese servicio devuelve 200 aunque el tema no exista; hay que verificar los colores, no el código HTTP.
+- **Un SVG dentro de `<img>` no carga recursos externos.** Por eso las fotos del banner van en base64 dentro del SVG (unos 290 KB). Tampoco carga fuentes web: `Cormorant Garamond` cae a Georgia.
+- **El texto del banner no se anima.** Algunos visores solo muestran el primer frame; si el nombre tuviera fade-in, aparecería vacío.
+- **El botón de correo abre Gmail (`mail.google.com/mail/?view=cm&to=...`)**, no `mailto:`. Un `mailto:` no hace nada si el visitante no tiene una app de correo configurada. La dirección también aparece en texto para copiarla.
+- **Sin servicios de estadísticas externos.** `github-readme-stats` y `github-profile-summary-cards` se caían y dejaban imágenes rotas; se quitaron junto con la racha y la serpiente.
 
 ## Pruebas
 
@@ -70,4 +70,4 @@ Sale con código 1 si algo falla.
 msedge --headless=new --blink-settings=preferredColorScheme=0 --screenshot=dark.png --window-size=1280,4200 https://github.com/jhordycamacas
 ```
 
-Usar `preferredColorScheme=1` para el modo claro. Las capturas toman el primer frame de las animaciones: textos tenues en el banner, el typing o la racha no son un error.
+Usar `preferredColorScheme=1` para el modo claro. Las capturas toman el primer frame de las animaciones: siempre se verá la primera foto (Chimborazo).

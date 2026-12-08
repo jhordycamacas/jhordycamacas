@@ -4,218 +4,175 @@ Each asset is rendered twice, once per palette, into ``assets/<name>-dark.svg``
 and ``assets/<name>-light.svg``. The README switches between them with
 ``<picture>`` + ``prefers-color-scheme``.
 
+The banner embeds the photos in ``assets/photos/`` as base64 so GitHub can
+render them inside an ``<img>`` (external references are blocked there).
+Photo credits live in the README footer and in ``docs/MANTENIMIENTO.md``.
+
 Run from anywhere:  python -I scripts/generate_assets.py
 """
 
+import base64
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-ASSETS = Path(__file__).resolve().parent.parent / "assets"
-FONT = "'Segoe UI', Helvetica, Arial, sans-serif"
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+PHOTOS = ASSETS / "photos"
+SANS = "'Segoe UI', 'Inter', Helvetica, Arial, sans-serif"
+SERIF = "'Cormorant Garamond', Georgia, 'Times New Roman', serif"
 
 # ---------------------------------------------------------------------------
-# Palettes (dark forest / light forest)
+# Palettes: soft jade (dark / light)
 # ---------------------------------------------------------------------------
 
 DARK = {
-    "bg1": "#07130d", "bg2": "#0f2a1c",
-    "primary": "#2d6a4f", "accent": "#52b788", "highlight": "#95d5b2",
-    "text": "#e9f5ee", "muted": "#a7c4b5", "border": "#1f4d36",
-    "surface1": "#0b1d14", "surface2": "#102b1e",
-    "chip_bg": "#163a29", "chip_text": "#b7e4c7",
-    "grad1": "#52b788", "grad2": "#95d5b2",
-    "glow": "#2d6a4f", "glow_op": "0.55",
-    "floor": "#52b788", "floor_op": "0.14",
-    "net": "#95d5b2", "net_op": "0.30", "flow": "#52b788", "node": "#95d5b2",
-    "shadow": "#000000", "shadow_op": "0.45",
-    "metal1": "#cfdcd4", "metal2": "#5d7266", "bezel": "#22302a",
-    "base_edge": "#3b4b42", "keyboard": "#15221b", "keys": "#8fa79a",
-    "screen1": "#06100b", "screen2": "#143826",
-    "code": ["#95d5b2", "#e9f5ee", "#52b788", "#b7e4c7", "#74c69d", "#d8f3dc"],
-    "bars": "#52b788", "line": "#d8f3dc",
-    "db_body": "#2d6a4f", "db_top": "#74c69d", "db_ring": "#07130d",
-    "chip_top": "#b7e4c7", "chip_left": "#40916c", "chip_right": "#2d6a4f",
-    "chip_label": "#081c15",
-    "card_fill": "#0f2a1c", "ring_track": "#1f4d36", "ring": "#95d5b2",
-    "icon": "#52b788", "icon2": "#95d5b2",
+    "bg1": "#111b18", "bg2": "#16241f",
+    "accent": "#8cc7ae", "highlight": "#c4e3d5",
+    "text": "#eef4f1", "muted": "#a9bcb4", "border": "#2b3d36",
+    "surface1": "#131e1b", "surface2": "#18271f",
+    "chip_bg": "#1d2e28", "chip_text": "#c4e3d5",
+    "icon": "#8cc7ae", "tile": "#1a2a24",
 }
 
 LIGHT = {
-    "bg1": "#f4faf6", "bg2": "#dceee3",
-    "primary": "#1b4332", "accent": "#2d6a4f", "highlight": "#40916c",
-    "text": "#0b2418", "muted": "#3d5a4a", "border": "#a9cfb9",
-    "surface1": "#ffffff", "surface2": "#eef7f1",
-    "chip_bg": "#d8eee0", "chip_text": "#1b4332",
-    "grad1": "#1b4332", "grad2": "#40916c",
-    "glow": "#74c69d", "glow_op": "0.45",
-    "floor": "#2d6a4f", "floor_op": "0.12",
-    "net": "#40916c", "net_op": "0.30", "flow": "#2d6a4f", "node": "#40916c",
-    "shadow": "#1b4332", "shadow_op": "0.18",
-    "metal1": "#eef3f0", "metal2": "#8a9c92", "bezel": "#3c4a42",
-    "base_edge": "#6f8178", "keyboard": "#2a3832", "keys": "#a9bdb2",
-    "screen1": "#0b2418", "screen2": "#1b4332",
-    "code": ["#95d5b2", "#e9f5ee", "#74c69d", "#b7e4c7", "#52b788", "#d8f3dc"],
-    "bars": "#74c69d", "line": "#d8f3dc",
-    "db_body": "#2d6a4f", "db_top": "#95d5b2", "db_ring": "#0b2418",
-    "chip_top": "#95d5b2", "chip_left": "#2d6a4f", "chip_right": "#1b4332",
-    "chip_label": "#081c15",
-    "card_fill": "#ffffff", "ring_track": "#d8eee0", "ring": "#2d6a4f",
-    "icon": "#2d6a4f", "icon2": "#40916c",
+    "bg1": "#f8fbf9", "bg2": "#eaf3ee",
+    "accent": "#3f7d66", "highlight": "#6aa58c",
+    "text": "#1b2a25", "muted": "#55675f", "border": "#cfe0d8",
+    "surface1": "#ffffff", "surface2": "#f3f8f5",
+    "chip_bg": "#e6f1ec", "chip_text": "#2c5b4a",
+    "icon": "#3f7d66", "tile": "#f1f7f4",
 }
 
 THEMES = {"dark": DARK, "light": LIGHT}
 
 
 def gradients(p):
-    """Shared background + accent gradients."""
     return (
         f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="{p["bg1"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>\n'
-        f'    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">'
-        f'<stop offset="0" stop-color="{p["grad1"]}"/><stop offset="1" stop-color="{p["grad2"]}"/></linearGradient>'
+        f'<stop offset="0" stop-color="{p["bg1"]}"/><stop offset="1" stop-color="{p["bg2"]}"/></linearGradient>'
+        f'<linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">'
+        f'<stop offset="0" stop-color="{p["accent"]}"/><stop offset="1" stop-color="{p["highlight"]}"/></linearGradient>'
     )
 
 
+def chips_row(p, chips, x, y, size=12.5):
+    out = []
+    for chip in chips:
+        w = round(len(chip) * size * 0.6 + 24)
+        out.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="26" rx="13" fill="{p["chip_bg"]}" stroke="{p["border"]}"/>'
+            f'<text x="{x + w / 2}" y="{y + 17.5}" text-anchor="middle">{escape(chip)}</text>'
+        )
+        x += w + 8
+    return "\n    ".join(out)
+
+
 # ---------------------------------------------------------------------------
-# Banner
+# Banner: Ecuador photos with crossfade + Ken Burns
 # ---------------------------------------------------------------------------
+
+BANNER_W, BANNER_H = 1280, 440
+SLIDE_SECONDS = 7
+
+# (file, caption) in display order
+SLIDES = [
+    ("chimborazo", "Volcán Chimborazo"),
+    ("cotopaxi", "Volcán Cotopaxi"),
+    ("quito", "Centro histórico de Quito"),
+    ("quilotoa", "Laguna del Quilotoa"),
+]
+
+
+def photo_uri(name):
+    data = base64.b64encode((PHOTOS / f"{name}.jpg").read_bytes()).decode("ascii")
+    return f"data:image/jpeg;base64,{data}"
+
 
 def banner(p):
-    c = p["code"]
-    label = "Jhordy Camacas - Software Developer, AI Engineer and Data Engineer"
-    net = "M40 40L130 25L200 62L290 30L385 55M130 25L110 85L200 62L290 95L385 55M40 40L110 85M290 30L290 95"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="{label}">
+    n = len(SLIDES)
+    cycle = n * SLIDE_SECONDS
+    slides = []
+    for i, (name, caption) in enumerate(SLIDES):
+        # offset by 1.5 s so the previous slide has fully faded out at t=0
+        delay = -((n - i) % n) * SLIDE_SECONDS - 1.5
+        kb = "kbA" if i % 2 == 0 else "kbB"
+        slides.append(
+            f'<g class="slide" style="animation-delay:{delay}s">'
+            f'<image class="{kb}" style="animation-delay:{delay}s" href="{photo_uri(name)}" '
+            f'width="{BANNER_W}" height="{BANNER_H}" preserveAspectRatio="xMidYMid slice"/>'
+            f'<text x="{BANNER_W - 40}" y="{BANNER_H - 36}" text-anchor="end" class="caption">{escape(caption)}</text>'
+            f'</g>'
+        )
+    slides_svg = "\n    ".join(slides)
+    # fade keyframes in percent of the full cycle
+    show = 100 / n
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {BANNER_W} {BANNER_H}" width="{BANNER_W}" height="{BANNER_H}" role="img" aria-label="Jhordy Camacas, desarrollador de software en Ecuador">
   <defs>
     {gradients(p)}
-    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{p["metal1"]}"/><stop offset="1" stop-color="{p["metal2"]}"/></linearGradient>
-    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["screen1"]}"/><stop offset="1" stop-color="{p["screen2"]}"/></linearGradient>
-    <radialGradient id="glow"><stop offset="0" stop-color="{p["glow"]}" stop-opacity="{p["glow_op"]}"/><stop offset="1" stop-color="{p["glow"]}" stop-opacity="0"/></radialGradient>
-    <clipPath id="card"><rect width="1200" height="400" rx="20"/></clipPath>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0c1512" stop-opacity="0.92"/>
+      <stop offset="0.45" stop-color="#0c1512" stop-opacity="0.6"/>
+      <stop offset="0.8" stop-color="#0c1512" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.6" stop-color="#0c1512" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0c1512" stop-opacity="0.7"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="{BANNER_W}" height="{BANNER_H}" rx="20"/></clipPath>
   </defs>
   <style>
-    .float {{ animation: float 6s ease-in-out infinite; }}
-    .late {{ animation-delay: -3s; }}
-    @keyframes float {{ 0%, 100% {{ transform: translateY(0); }} 50% {{ transform: translateY(-8px); }} }}
-    .flow {{ stroke-dasharray: 6 10; animation: flow 2.5s linear infinite; }}
-    @keyframes flow {{ to {{ stroke-dashoffset: -32; }} }}
-    .pulse circle {{ animation: pulse 2.4s ease-in-out infinite; }}
-    .pulse circle:nth-child(2n) {{ animation-delay: -0.8s; }}
-    .pulse circle:nth-child(3n) {{ animation-delay: -1.6s; }}
-    @keyframes pulse {{ 0%, 100% {{ fill-opacity: 0.35; }} 50% {{ fill-opacity: 1; }} }}
-    .bar {{ transform-box: fill-box; transform-origin: left; animation: bar 1.4s ease-out both; }}
-    @keyframes bar {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
-    .fadein {{ animation: fadein 1.2s ease-out both; }}
-    .d1 {{ animation-delay: 0.3s; }}
-    .d2 {{ animation-delay: 0.9s; }}
-    @keyframes fadein {{ from {{ opacity: 0; transform: translateX(-12px); }} to {{ opacity: 1; transform: translateX(0); }} }}
-    .cursor {{ animation: blink 1s step-end infinite; }}
-    @keyframes blink {{ 50% {{ opacity: 0; }} }}
-    @media (prefers-reduced-motion: reduce) {{ .float, .flow, .pulse circle, .bar, .fadein, .cursor {{ animation: none; }} }}
+    .slide {{ opacity: 0; animation: fade {cycle}s linear infinite; }}
+    @keyframes fade {{
+      0% {{ opacity: 1; }} {show:.2f}% {{ opacity: 1; }} {show + 5:.2f}% {{ opacity: 0; }}
+      {100 - 4:.2f}% {{ opacity: 0; }} 100% {{ opacity: 1; }}
+    }}
+    .kbA, .kbB {{ transform-box: fill-box; transform-origin: center; animation: kbA {cycle}s linear infinite; }}
+    .kbB {{ animation-name: kbB; }}
+    @keyframes kbA {{
+      0% {{ transform: scale(1.12) translate(0, 0); }}
+      {show + 5:.2f}% {{ transform: scale(1.0) translate(-1.5%, -1%); }}
+      {show + 6:.2f}% {{ transform: scale(1.16) translate(0, 0); }}
+      100% {{ transform: scale(1.12) translate(0, 0); }}
+    }}
+    @keyframes kbB {{
+      0% {{ transform: scale(1.0) translate(1.5%, 0); }}
+      {show + 5:.2f}% {{ transform: scale(1.12) translate(-1%, -1%); }}
+      {show + 6:.2f}% {{ transform: scale(1.0) translate(1.5%, 0); }}
+      100% {{ transform: scale(1.0) translate(1.5%, 0); }}
+    }}
+    .caption {{ font-family: {SANS}; font-size: 15px; font-weight: 600; letter-spacing: 1.5px; fill: #eef4f1; fill-opacity: 0.85; }}
+    .prog {{ animation-delay: -1.5s; transform-box: fill-box; transform-origin: left; animation: prog {SLIDE_SECONDS}s linear infinite; }}
+    @keyframes prog {{ from {{ transform: scaleX(0); }} to {{ transform: scaleX(1); }} }}
+    @media (prefers-reduced-motion: reduce) {{
+      .slide, .kbA, .kbB, .prog {{ animation: none; }}
+      .slide:first-of-type {{ opacity: 1; }}
+    }}
   </style>
 
-  <g clip-path="url(#card)">
-    <rect width="1200" height="400" fill="url(#bg)"/>
-    <rect x="0.75" y="0.75" width="1198.5" height="398.5" rx="20" fill="none" stroke="{p["border"]}" stroke-width="1.5"/>
-    <!-- perspective floor -->
-    <g stroke="{p["floor"]}" stroke-opacity="{p["floor_op"]}" fill="none">
-      <path d="M0 300H1200M0 322H1200M0 350H1200M0 386H1200"/>
-      <path d="M600 270L-300 400M600 270L-80 400M600 270L140 400M600 270L360 400M600 270L580 400M600 270L800 400M600 270L1020 400M600 270L1240 400M600 270L1480 400"/>
+  <g clip-path="url(#frame)">
+    <rect width="{BANNER_W}" height="{BANNER_H}" fill="#0c1512"/>
+    {slides_svg}
+    <rect width="{BANNER_W}" height="{BANNER_H}" fill="url(#shade)"/>
+    <rect width="{BANNER_W}" height="{BANNER_H}" fill="url(#floor)"/>
+
+    <g>
+      <rect x="72" y="118" width="36" height="2" fill="#8cc7ae"/>
+      <text x="120" y="124" font-family="{SANS}" font-size="14" font-weight="600" letter-spacing="3.5" fill="#c4e3d5">ECUADOR · SOFTWARE DEVELOPER</text>
     </g>
-    <ellipse cx="900" cy="210" rx="330" ry="230" fill="url(#glow)"/>
-    <!-- neural network -->
-    <g stroke="{p["net"]}" stroke-opacity="{p["net_op"]}" fill="none"><path d="{net}"/></g>
-    <g stroke="{p["flow"]}" stroke-opacity="0.9" stroke-width="2" fill="none" class="flow"><path d="{net}"/></g>
-    <g fill="{p["node"]}" fill-opacity="0.8" class="pulse">
-      <circle cx="40" cy="40" r="4"/><circle cx="130" cy="25" r="5"/><circle cx="110" cy="85" r="3"/><circle cx="200" cy="62" r="6"/>
-      <circle cx="290" cy="30" r="4"/><circle cx="290" cy="95" r="3"/><circle cx="385" cy="55" r="5"/>
+    <text x="70" y="200" font-family="{SERIF}" font-size="72" font-weight="600" fill="#f4f8f6">Jhordy Camacas</text>
+    <text x="72" y="248" font-family="{SANS}" font-size="22" fill="#d6e6df">Desarrollo web, móvil y de escritorio · Pagos digitales · Datos</text>
+    <g font-family="{SANS}" font-size="15" font-weight="600" fill="#eef4f1">
+      <rect x="72" y="282" width="196" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#8cc7ae" stroke-opacity="0.6"/>
+      <circle cx="92" cy="299" r="5" fill="#8cc7ae"/>
+      <text x="106" y="304">Developer en Solnus</text>
+      <rect x="280" y="282" width="252" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="300" y="304">Ing. Ciencias de la Computación</text>
     </g>
-  </g>
 
-  <!-- title -->
-  <g font-family="{FONT}">
-    <text x="70" y="180" font-size="74" font-weight="800" fill="{p["text"]}" textLength="560" lengthAdjust="spacingAndGlyphs" class="fadein">Jhordy Camacas</text>
-    <text x="70" y="244" font-size="44" font-weight="700" fill="{p["accent"]}" class="fadein d1">Software Developer<tspan class="cursor" fill="{p["highlight"]}">_</tspan></text>
-    <rect x="70" y="264" width="400" height="5" rx="2.5" fill="url(#accent)" class="bar"/>
-    <text x="70" y="318" font-size="32" font-weight="600" fill="{p["muted"]}" class="fadein d2">AI Engineer  ·  Data Engineer</text>
+    <rect x="0" y="{BANNER_H - 4}" width="{BANNER_W}" height="4" fill="#ffffff" fill-opacity="0.12"/>
+    <rect class="prog" x="0" y="{BANNER_H - 4}" width="{BANNER_W}" height="4" fill="url(#accent)"/>
   </g>
-
-  <!-- 3D laptop -->
-  <ellipse cx="900" cy="355" rx="240" ry="20" fill="{p["shadow"]}" fill-opacity="{p["shadow_op"]}"/>
-  <polygon points="768,70 1055,52 1068,66 1068,254 1055,262" fill="{p["bezel"]}"/>
-  <polygon points="755,82 1055,64 1055,262 755,274" fill="url(#metal)"/>
-  <polygon points="765,92 1045,75 1045,252 765,263" fill="url(#screen)"/>
-  <g transform="translate(765 92) skewY(-3.4)">
-    <circle cx="16" cy="15" r="5" fill="#ff5f56"/><circle cx="33" cy="15" r="5" fill="#ffbd2e"/><circle cx="50" cy="15" r="5" fill="#27c93f"/>
-    <g stroke-width="7" stroke-linecap="round">
-      <path d="M20 45H75" stroke="{c[0]}"/><path d="M87 45H150" stroke="{c[1]}"/>
-      <path d="M36 66H110" stroke="{c[2]}"/><path d="M122 66H160" stroke="{c[3]}"/>
-      <path d="M36 87H88" stroke="{c[4]}"/><path d="M100 87H140" stroke="{c[5]}"/>
-      <path d="M20 108H60" stroke="{c[1]}"/>
-    </g>
-    <g fill="{p["bars"]}">
-      <rect x="185" y="115" width="14" height="35"/><rect x="206" y="92" width="14" height="58"/><rect x="227" y="104" width="14" height="46"/><rect x="248" y="68" width="14" height="82"/>
-    </g>
-    <polyline points="22,150 52,133 80,141 112,119 150,128" fill="none" stroke="{p["line"]}" stroke-width="4"/>
-  </g>
-  <polygon points="755,274 1055,262 1140,318 715,338" fill="url(#metal)"/>
-  <polygon points="715,338 1140,318 1140,330 715,352" fill="{p["base_edge"]}"/>
-  <polygon points="778,281 1040,271 1087,303 756,317" fill="{p["keyboard"]}"/>
-  <g stroke="{p["keys"]}" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="13 5" fill="none">
-    <path d="M778 287L1046 277M773 295L1058 284M768 303L1069 291M763 311L1079 299"/>
-  </g>
-  <polygon points="868,320 960,316 975,328 862,333" fill="{p["keys"]}" fill-opacity="0.7"/>
-
-  <!-- database cube -->
-  <g class="float">
-    <path d="M660 96v52c0 9 18 16 40 16s40-7 40-16V96" fill="{p["db_body"]}"/>
-    <ellipse cx="700" cy="96" rx="40" ry="16" fill="{p["db_top"]}"/>
-    <path d="M660 114c0 9 18 16 40 16s40-7 40-16M660 131c0 9 18 16 40 16s40-7 40-16" fill="none" stroke="{p["db_ring"]}" stroke-opacity="0.45" stroke-width="3"/>
-  </g>
-  <!-- AI chip -->
-  <g class="float late">
-    <polygon points="1100,80 1140,60 1180,80 1140,100" fill="{p["chip_top"]}"/>
-    <polygon points="1100,80 1140,100 1140,146 1100,126" fill="{p["chip_left"]}"/>
-    <polygon points="1180,80 1140,100 1140,146 1180,126" fill="{p["chip_right"]}"/>
-    <text x="1140" y="86" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="800" fill="{p["chip_label"]}">AI</text>
-  </g>
-  <!-- chart card -->
-  <g class="float late">
-    <rect x="1095" y="190" width="80" height="64" rx="10" fill="{p["card_fill"]}" stroke="{p["accent"]}" stroke-opacity="0.6"/>
-    <circle cx="1135" cy="222" r="19" fill="none" stroke="{p["ring_track"]}" stroke-width="9"/>
-    <path d="M1135 203a19 19 0 1 1-18 25" fill="none" stroke="{p["ring"]}" stroke-width="9"/>
-  </g>
-  <!-- code chip -->
-  <g class="float">
-    <rect x="650" y="215" width="74" height="48" rx="10" fill="{p["card_fill"]}" stroke="{p["highlight"]}" stroke-opacity="0.7"/>
-    <text x="687" y="248" text-anchor="middle" font-family="Consolas, monospace" font-size="24" fill="{p["accent"]}">&lt;/&gt;</text>
-  </g>
-</svg>
-"""
-
-
-# ---------------------------------------------------------------------------
-# Section titles
-# ---------------------------------------------------------------------------
-
-TITLES = {
-    "title-sobre-mi": "Sobre mí",
-    "title-proyectos": "Proyectos destacados",
-    "title-experiencia": "Experiencia",
-    "title-tecnologias": "Tecnologías",
-    "title-estadisticas": "Estadísticas",
-}
-
-
-def title(p, text):
-    t = escape(text)
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 64" width="600" height="64" role="img" aria-label="{t}">
-  <defs>
-    {gradients(p)}
-  </defs>
-  <rect x="0.75" y="0.75" width="598.5" height="62.5" rx="12" fill="url(#bg)" stroke="{p["border"]}" stroke-width="1.5"/>
-  <rect x="12" y="16" width="4" height="32" rx="2" fill="{p["accent"]}"/>
-  <text x="28" y="40" font-family="{FONT}" font-size="28" font-weight="800" fill="{p["text"]}">{t}</text>
-  <rect x="28" y="50" width="120" height="4" rx="2" fill="url(#accent)"/>
+  <rect x="0.75" y="0.75" width="{BANNER_W - 1.5}" height="{BANNER_H - 1.5}" rx="20" fill="none" stroke="{p["border"]}" stroke-width="1.5"/>
 </svg>
 """
 
@@ -243,7 +200,7 @@ def icon_globe(p):
 
 BUTTONS = {
     "btn-linkedin": ("LinkedIn", icon_linkedin),
-    "btn-correo": ("Correo", icon_mail),
+    "btn-correo": ("Escríbeme", icon_mail),
     "btn-ingles": ("Inglés B2", icon_globe),
 }
 
@@ -251,14 +208,67 @@ BUTTONS = {
 def button(p, text, icon):
     w = round(46 + len(text) * 7.8 + 16)
     t = escape(text)
-    label = escape(text.replace("→", "").strip())
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 40" width="{w}" height="40" role="img" aria-label="{label}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 40" width="{w}" height="40" role="img" aria-label="{t}">
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="38.5" rx="20" fill="{p["surface1"]}" stroke="{p["border"]}" stroke-width="1.5"/>
+  {icon(p)}
+  <text x="44" y="25.5" font-family="{SANS}" font-size="15" font-weight="600" fill="{p["text"]}" letter-spacing="0.3">{t}</text>
+</svg>
+"""
+
+
+# ---------------------------------------------------------------------------
+# Experience card
+# ---------------------------------------------------------------------------
+
+EXP_W, EXP_H = 960, 300
+
+PRODUCTS = [
+    ("PagoBox Desktop", "Cobros con OCR, QR y", "enlaces de pago"),
+    ("PagoBox Móvil", "NFC, push y reportes", "en tiempo real"),
+    ("Chatbot WhatsApp", "Servicio independiente", "con agenda de citas"),
+    ("ERP Billing", "Agenda médica y", "recordatorios"),
+]
+
+
+def experience(p):
+    tiles, x = [], 40
+    tw = (EXP_W - 80 - 3 * 16) / 4
+    for name, l1, l2 in PRODUCTS:
+        tiles.append(
+            f'<rect x="{x:.1f}" y="150" width="{tw:.1f}" height="92" rx="12" fill="{p["tile"]}" stroke="{p["border"]}"/>'
+            f'<rect x="{x + 16:.1f}" y="166" width="22" height="3" rx="1.5" fill="{p["accent"]}"/>'
+            f'<text x="{x + 16:.1f}" y="192" font-size="16" font-weight="700" fill="{p["text"]}">{escape(name)}</text>'
+            f'<text x="{x + 16:.1f}" y="213" font-size="13" fill="{p["muted"]}">{escape(l1)}</text>'
+            f'<text x="{x + 16:.1f}" y="230" font-size="13" fill="{p["muted"]}">{escape(l2)}</text>'
+        )
+        x += tw + 16
+    tiles_svg = "\n    ".join(tiles)
+    chips = chips_row(p, ["Python", "Django REST", "React Native", "PySide6", "PostgreSQL", "OCR"], 40, 258)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {EXP_W} {EXP_H}" width="{EXP_W}" height="{EXP_H}" role="img" aria-label="Solnus Technology, desarrollador de software, julio 2026 a la actualidad">
   <defs>
     {gradients(p)}
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["surface1"]}"/><stop offset="1" stop-color="{p["surface2"]}"/></linearGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="{w - 1.5}" height="38.5" rx="10" fill="url(#bg)" stroke="url(#accent)" stroke-width="1.5"/>
-  {icon(p)}
-  <text x="44" y="25.5" font-family="{FONT}" font-size="15" font-weight="600" fill="{p["text"]}" letter-spacing="0.3">{t}</text>
+  <style>
+    .live {{ animation: live 2.4s ease-in-out infinite; }}
+    @keyframes live {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
+    @media (prefers-reduced-motion: reduce) {{ .live {{ animation: none; }} }}
+  </style>
+  <rect x="0.75" y="0.75" width="{EXP_W - 1.5}" height="{EXP_H - 1.5}" rx="18" fill="url(#surface)" stroke="{p["border"]}" stroke-width="1.5"/>
+  <rect x="40" y="36" width="64" height="64" rx="16" fill="{p["chip_bg"]}" stroke="{p["border"]}"/>
+  <text x="72" y="81" text-anchor="middle" font-family="{SERIF}" font-size="38" font-weight="700" fill="{p["accent"]}">S</text>
+  <g font-family="{SANS}">
+    <text x="124" y="62" font-size="24" font-weight="700" fill="{p["text"]}">Desarrollador de Software</text>
+    <text x="124" y="90" font-size="16" fill="{p["muted"]}">Solnus Technology · Ecuador · Software de facturación y pagos</text>
+    <rect x="{EXP_W - 220}" y="44" width="180" height="32" rx="16" fill="{p["chip_bg"]}" stroke="{p["border"]}"/>
+    <circle class="live" cx="{EXP_W - 200}" cy="60" r="5" fill="{p["accent"]}"/>
+    <text x="{EXP_W - 186}" y="65" font-size="14" font-weight="600" fill="{p["chip_text"]}">Jul 2026 – Presente</text>
+    <text x="40" y="132" font-size="12" font-weight="700" letter-spacing="2.5" fill="{p["accent"]}">PRODUCTOS EN LOS QUE TRABAJO</text>
+    {tiles_svg}
+  </g>
+  <g font-family="{SANS}" font-size="12.5" font-weight="600" fill="{p["chip_text"]}">
+    {chips}
+  </g>
 </svg>
 """
 
@@ -273,7 +283,7 @@ CARDS = {
         "lines": [
             "Sitio web para un acuario de Loja: catálogo con",
             "buscador, fichas por producto y contacto por",
-            "WhatsApp. Tema claro u oscuro. En desarrollo.",
+            "WhatsApp. Tema claro u oscuro.",
         ],
         "chips": ["JavaScript", "HTML", "CSS"],
     },
@@ -296,36 +306,21 @@ def card(p, data):
         f'    <text x="28" y="{94 + i * 22}">{escape(line)}</text>'
         for i, line in enumerate(data["lines"])
     )
-    chips, x = [], 28
-    for chip in data["chips"]:
-        w = round(len(chip) * 7.4 + 24)
-        chips.append(
-            f'    <rect x="{x}" y="172" width="{w}" height="26" rx="13" fill="{p["chip_bg"]}" stroke="{p["border"]}"/>'
-            f'<text x="{x + w / 2}" y="189.5" text-anchor="middle">{escape(chip)}</text>'
-        )
-        x += w + 8
-    chips_svg = "\n".join(chips)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {CARD_W} {CARD_H}" width="{CARD_W}" height="{CARD_H}" role="img" aria-label="{t}">
   <defs>
     {gradients(p)}
     <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{p["surface1"]}"/><stop offset="1" stop-color="{p["surface2"]}"/></linearGradient>
-    <clipPath id="clip"><rect width="{CARD_W}" height="{CARD_H}" rx="16"/></clipPath>
   </defs>
-  <g clip-path="url(#clip)">
-    <rect width="{CARD_W}" height="{CARD_H}" fill="url(#surface)"/>
-    <rect width="{CARD_W}" height="5" fill="url(#accent)"/>
-  </g>
-  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="16" fill="none" stroke="{p["border"]}" stroke-width="1.5"/>
-  <!-- folder icon -->
-  <path d="M28 34a4 4 0 0 1 4-4h8l4 4h12a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H32a4 4 0 0 1-4-4z" fill="none" stroke="{p["icon"]}" stroke-width="2.2" stroke-linejoin="round"/>
-  <text x="72" y="51" font-family="{FONT}" font-size="22" font-weight="800" fill="{p["text"]}">{t}</text>
-  <g font-family="{FONT}" font-size="15" fill="{p["muted"]}">
+  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="16" fill="url(#surface)" stroke="{p["border"]}" stroke-width="1.5"/>
+  <rect x="28" y="28" width="28" height="3" rx="1.5" fill="url(#accent)"/>
+  <text x="28" y="60" font-family="{SANS}" font-size="22" font-weight="700" fill="{p["text"]}">{t}</text>
+  <g font-family="{SANS}" font-size="15" fill="{p["muted"]}">
 {desc}
   </g>
-  <g font-family="{FONT}" font-size="12.5" font-weight="600" fill="{p["chip_text"]}">
-{chips_svg}
+  <g font-family="{SANS}" font-size="12.5" font-weight="600" fill="{p["chip_text"]}">
+    {chips_row(p, data["chips"], 28, 172)}
   </g>
-  <text x="{CARD_W - 28}" y="190" text-anchor="end" font-family="{FONT}" font-size="14" font-weight="700" fill="{p["accent"]}">Ver proyecto →</text>
+  <text x="{CARD_W - 28}" y="190" text-anchor="end" font-family="{SANS}" font-size="14" font-weight="700" fill="{p["accent"]}">Ver proyecto →</text>
 </svg>
 """
 
@@ -335,9 +330,7 @@ def card(p, data):
 # ---------------------------------------------------------------------------
 
 def build():
-    assets = {"banner": banner}
-    for name, text in TITLES.items():
-        assets[name] = lambda p, text=text: title(p, text)
+    assets = {"banner": banner, "experiencia-solnus": experience}
     for name, (text, icon) in BUTTONS.items():
         assets[name] = lambda p, text=text, icon=icon: button(p, text, icon)
     for name, data in CARDS.items():
@@ -347,6 +340,8 @@ def build():
 
 def main():
     ASSETS.mkdir(exist_ok=True)
+    for old in ASSETS.glob("*.svg"):
+        old.unlink()
     count = 0
     for name, render in build().items():
         for theme, palette in THEMES.items():
