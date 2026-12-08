@@ -9,6 +9,7 @@ Guía para mantener el README del perfil. GitHub solo muestra `README.md` en el 
 | `README.md` | Página del perfil (español). |
 | `README.en.md` | Versión en inglés. El botón **English / Español** enlaza una con otra. |
 | `assets/<nombre>-<es\|en>-<light\|dark>.svg` | Imágenes generadas por idioma y tema (banner, botones, tarjeta de Solnus, tarjetas de roles y proyectos). **No se editan a mano.** |
+| `assets/icons/<tec>-<dark\|light>.svg` | Logos de tecnologías de [skill-icons](https://github.com/tandpfun/skill-icons) (licencia MIT), incrustados en los chips. Para agregar uno: descargar `https://skillicons.dev/icons?i=<tec>&theme=dark` y `&theme=light` y mapearlo en `LOGOS`. |
 | `assets/photos/*.jpg` | Fotos del banner (1280×440, JPEG ~60 de calidad). El generador las incrusta en base64 dentro del banner. |
 | `scripts/generate_assets.py` | Única fuente de la paleta y del diseño de todas las imágenes. |
 | `scripts/validate_readme.py` | Pruebas del README y de los assets. |
@@ -49,6 +50,7 @@ Cada imagen usa este patrón. GitHub elige la fuente según el tema del visitant
 - **GitHub no ejecuta JavaScript.** Toda la animación es CSS dentro de los SVG, y respeta `prefers-reduced-motion`.
 - **Los badges de shields.io siempre usan Verdana.** Por eso los botones son SVG propios.
 - **Un SVG dentro de `<img>` no carga recursos externos.** Por eso las fotos del banner van en base64 dentro del SVG (unos 290 KB). Tampoco carga fuentes web: `Cormorant Garamond` cae a Georgia.
+- **Las ilustraciones de las tarjetas (`ill_*`) y los íconos (`glyph`) son SVG de línea dibujados en el script**, con el color de acento del tema. Mantenerlos discretos: el banner es el protagonista.
 - **El texto del banner no se anima.** Algunos visores solo muestran el primer frame; si el nombre tuviera fade-in, aparecería vacío.
 - **El botón de correo abre Gmail (`mail.google.com/mail/?view=cm&to=...`)**, no `mailto:`. Un `mailto:` no hace nada si el visitante no tiene una app de correo configurada. La dirección también aparece en texto para copiarla.
 - **Sin servicios de estadísticas externos.** `github-readme-stats` y `github-profile-summary-cards` se caían y dejaban imágenes rotas; se quitaron junto con la racha y la serpiente.

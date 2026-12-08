@@ -43,10 +43,7 @@ Alongside my job, I build **custom websites for local businesses**. One of them 
 
 ## Right now
 
-- ☁️ Working toward my AWS certifications
-- 💳 Maintaining and updating PagoBox at Solnus S.A.
-- 🤝 Running logistics for AWS Student Builder at UTPL
-- 🧭 Planning my next trip
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ahora-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/ahora-en-light.svg"><img src="assets/ahora-en-light.svg" alt="Right now: AWS certifications in progress, PagoBox updates and maintenance, logistics at AWS Student Builder UTPL and planning my next trip" width="100%"></picture>
 
 ## Stack and skills
 

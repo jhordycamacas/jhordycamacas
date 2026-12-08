@@ -43,10 +43,7 @@ Además de mi trabajo, desarrollo **sitios web a medida para negocios locales**.
 
 ## Ahora mismo
 
-- ☁️ Preparándome para las certificaciones de AWS
-- 💳 Actualizando y dando mantenimiento a PagoBox en Solnus S.A.
-- 🤝 Coordinando la logística de AWS Student Builder en la UTPL
-- 🧭 Planeando el próximo viaje
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/ahora-es-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/ahora-es-light.svg"><img src="assets/ahora-es-light.svg" alt="Ahora mismo: certificaciones de AWS en curso, actualización y mantenimiento de PagoBox, logística en AWS Student Builder UTPL y planeando el próximo viaje" width="100%"></picture>
 
 ## Tecnologías y habilidades
 
